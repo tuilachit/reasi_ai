@@ -1,12 +1,21 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { Analytics } from '@vercel/analytics/react'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import { inject } from '@vercel/analytics'
 import './index.css'
 import App from './App.jsx'
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+const app = (
   <StrictMode>
-    <App />
-    <Analytics />
-  </StrictMode>,
+    <App path={window.location.pathname} />
+  </StrictMode>
 )
+
+// Built pages arrive with their HTML already in place; the dev server sends an empty root.
+if (root.firstElementChild) {
+  hydrateRoot(root, app)
+} else {
+  createRoot(root).render(app)
+}
+
+inject()
