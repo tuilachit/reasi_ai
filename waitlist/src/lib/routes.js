@@ -9,6 +9,12 @@ export const ROUTES = [
       "Set a weekly grocery budget. Reasi plans the week's dinners to fit it, builds one shopping list and shows what you spent. For Coles shoppers in Sydney.",
   },
   {
+    path: '/coles-meal-planner',
+    title: 'Coles Meal Planner for Your Weekly Budget | Reasi',
+    description:
+      'Plan a week of Coles dinners to a budget. Work out what you can spend per dinner, then use our free example week for two, with the full shopping list.',
+  },
+  {
     path: '/privacy',
     title: 'Privacy Policy | Reasi',
     description:

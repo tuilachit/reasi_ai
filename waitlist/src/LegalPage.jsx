@@ -33,7 +33,8 @@ function LegalLayout({ title, summary, children, showDate = true }) {
 
       <footer className="legal-footer">
         <span>Reasi AI, Australia</span>
-        <nav aria-label="Legal pages">
+        <nav aria-label="Footer">
+          <a href="/coles-meal-planner">Coles meal planner</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="/support">Support</a>
