@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
+import ColesMealPlanner from './ColesMealPlanner.jsx'
 import LegalPage from './LegalPage.jsx'
 import NotFound from './NotFound.jsx'
 import { normalisePath } from './lib/routes.js'
@@ -536,7 +537,8 @@ function MarketingApp() {
       <footer>
         <img className="footer-logo" src="/logos/Logo.webp" alt="Reasi" />
         <span className="footer-copy">© 2025 Reasi AI · Australia</span>
-        <nav className="footer-legal" aria-label="Legal pages">
+        <nav className="footer-legal" aria-label="Footer">
+          <a href="/coles-meal-planner">Coles meal planner</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="/support">Support</a>
@@ -548,6 +550,10 @@ function MarketingApp() {
 
 export default function App({ path: pathname }) {
   const path = normalisePath(pathname)
+
+  if (path === '/coles-meal-planner') {
+    return <ColesMealPlanner />
+  }
 
   if (path === '/privacy') {
     return <LegalPage document="privacy" />
