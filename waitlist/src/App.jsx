@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import LegalPage from './LegalPage.jsx'
+import NotFound from './NotFound.jsx'
+import { normalisePath } from './lib/routes.js'
 import { supabase } from './lib/supabaseClient.js'
 import { formatFlooredPlus, validateWaitlistSignup } from './lib/waitlist.js'
 
@@ -265,7 +267,7 @@ function MarketingApp() {
     <>
       <nav className="nav-reveal">
         <a className="nav-logo" href="#" aria-label="Reasi home">
-          <img src="/logos/Logo.png" alt="Reasi" />
+          <img src="/logos/Logo.webp" alt="Reasi" />
         </a>
         <div className="nav-links">
           <a href="#lifecycle">Product</a>
@@ -282,16 +284,16 @@ function MarketingApp() {
       </nav>
 
       <section className="hero">
-        <img className="brand-watermark brand-watermark--hero" src="/logos/Logo.png" alt="" aria-hidden="true" />
+        <img className="brand-watermark brand-watermark--hero" src="/logos/Logo.webp" alt="" aria-hidden="true" />
         <div className="hero-left">
-          <p className="hero-eyebrow">Your grocery AI agent</p>
+          <p className="hero-eyebrow">Budget meal planner and grocery list app</p>
           <h1>Groceries handled by an agent you trust.</h1>
           <p className="hero-desc">
-            Reasi turns weekly grocery chaos into a calm flow: plan meals, build the list,
-            find smarter swaps, and get your shop ready for approval.
+            Set a weekly grocery budget. Reasi plans the week&apos;s dinners to fit it, builds one
+            shopping list, and shows what you spent. Starting with Coles shoppers in Sydney.
           </p>
           <p className="hero-desc-short">
-            Meals, list, swaps, and checkout-ready shopping in one calm flow.
+            Set a budget. Get the week&apos;s dinners and one shopping list. Starting with Coles in Sydney.
           </p>
 
           <div className="hero-actions">
@@ -449,7 +451,7 @@ function MarketingApp() {
       </section>
 
       <section className="waitlist-bar reveal reveal--waitlist" id="waitlist" data-reveal-ratio="0.8">
-        <img className="brand-watermark brand-watermark--waitlist" src="/logos/Logo.png" alt="" aria-hidden="true" />
+        <img className="brand-watermark brand-watermark--waitlist" src="/logos/Logo.webp" alt="" aria-hidden="true" />
         <div className="final-copy">
           <p className="wl-count">
             Join <strong id="count-num">{countStrong}</strong> others on the waitlist.
@@ -532,7 +534,7 @@ function MarketingApp() {
       </section>
 
       <footer>
-        <img className="footer-logo" src="/logos/Logo.png" alt="Reasi" />
+        <img className="footer-logo" src="/logos/Logo.webp" alt="Reasi" />
         <span className="footer-copy">© 2025 Reasi AI · Australia</span>
         <nav className="footer-legal" aria-label="Legal pages">
           <a href="/privacy">Privacy</a>
@@ -544,8 +546,8 @@ function MarketingApp() {
   )
 }
 
-export default function App() {
-  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+export default function App({ path: pathname }) {
+  const path = normalisePath(pathname)
 
   if (path === '/privacy') {
     return <LegalPage document="privacy" />
@@ -559,5 +561,5 @@ export default function App() {
     return <LegalPage document="support" />
   }
 
-  return <MarketingApp />
+  return path === '/' ? <MarketingApp /> : <NotFound />
 }

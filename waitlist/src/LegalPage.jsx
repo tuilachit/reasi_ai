@@ -14,7 +14,7 @@ function LegalLayout({ title, summary, children, showDate = true }) {
     <div className="legal-page">
       <header className="legal-header">
         <a className="legal-brand" href="/" aria-label="Reasi home">
-          <img src="/logos/Logo.png" alt="Reasi" />
+          <img src="/logos/Logo.webp" alt="Reasi" />
         </a>
         <a className="legal-back" href="/">
           Back to Reasi
