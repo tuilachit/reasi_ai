@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import ColesMealPlanner from './ColesMealPlanner.jsx'
+import FlybuysPoints from './FlybuysPoints.jsx'
+import GroceryBudget from './GroceryBudget.jsx'
+import MealPlannerList from './MealPlannerList.jsx'
 import LegalPage from './LegalPage.jsx'
 import NotFound from './NotFound.jsx'
+import { GUIDES } from './lib/guides.js'
 import { normalisePath } from './lib/routes.js'
 import { supabase } from './lib/supabaseClient.js'
 import { formatFlooredPlus, validateWaitlistSignup } from './lib/waitlist.js'
@@ -538,7 +542,11 @@ function MarketingApp() {
         <img className="footer-logo" src="/logos/Logo.webp" alt="Reasi" />
         <span className="footer-copy">© 2025 Reasi AI · Australia</span>
         <nav className="footer-legal" aria-label="Footer">
-          <a href="/coles-meal-planner">Coles meal planner</a>
+          {GUIDES.map(({ path, name }) => (
+            <a key={path} href={path}>
+              {name}
+            </a>
+          ))}
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="/support">Support</a>
@@ -553,6 +561,18 @@ export default function App({ path: pathname }) {
 
   if (path === '/coles-meal-planner') {
     return <ColesMealPlanner />
+  }
+
+  if (path === '/meal-planner-with-grocery-list') {
+    return <MealPlannerList />
+  }
+
+  if (path === '/weekly-grocery-budget') {
+    return <GroceryBudget />
+  }
+
+  if (path === '/flybuys-points-value') {
+    return <FlybuysPoints />
   }
 
   if (path === '/privacy') {

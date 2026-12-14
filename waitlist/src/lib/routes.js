@@ -15,6 +15,24 @@ export const ROUTES = [
       'Plan a week of Coles dinners to a budget. Work out what you can spend per dinner, then use our free example week for two, with the full shopping list.',
   },
   {
+    path: '/meal-planner-with-grocery-list',
+    title: 'Meal Planner With Grocery List, Free to Use | Reasi',
+    description:
+      'Pick from 12 easy dinners, set how many people are eating and get one combined shopping list to copy. Free, with no sign-up.',
+  },
+  {
+    path: '/weekly-grocery-budget',
+    title: 'Weekly Grocery Budget for 1, 2 or a Family | Reasi',
+    description:
+      'What Australians spend on groceries a week: one person, couples and families. 2026 survey figures, healthy diet costs and how to work out your own number.',
+  },
+  {
+    path: '/flybuys-points-value',
+    title: 'How Much Are Flybuys Points Worth? Calculator | Reasi',
+    description:
+      '2,000 Flybuys points are worth $10 off at Coles. Enter your balance to see its value, the most you can take off one shop, and the rules on limits and expiry.',
+  },
+  {
     path: '/privacy',
     title: 'Privacy Policy | Reasi',
     description:
