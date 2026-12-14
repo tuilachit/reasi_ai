@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { GUIDES } from '../src/lib/guides.js'
 import { normalisePath, NOT_FOUND, ROUTES } from '../src/lib/routes.js'
 
 test('every page has its own title and a description that fits a search result', () => {
@@ -15,6 +16,11 @@ test('every page has its own title and a description that fits a search result',
 test('the pages the App Store listing links to stay published', () => {
   const paths = ROUTES.map((r) => r.path)
   for (const p of ['/privacy', '/terms', '/support']) assert.ok(paths.includes(p))
+})
+
+test('every guide we link to is a published page', () => {
+  const paths = ROUTES.map((r) => r.path)
+  for (const { path } of GUIDES) assert.ok(paths.includes(path), path)
 })
 
 test('normalisePath ignores trailing slashes', () => {

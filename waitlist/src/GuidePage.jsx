@@ -1,0 +1,52 @@
+import './LegalPage.css'
+import './ColesMealPlanner.css'
+import { GUIDES } from './lib/guides.js'
+
+// The header, waitlist ending and footer shared by every guide page.
+export default function GuidePage({ path, title, updated, endTitle, children }) {
+  return (
+    <div className="legal-page planner">
+      <header className="legal-header">
+        <a className="legal-brand" href="/" aria-label="Reasi home">
+          <img src="/logos/Logo.webp" alt="Reasi" />
+        </a>
+        <a className="planner-cta planner-cta--small" href="/#waitlist">
+          Join waitlist
+        </a>
+      </header>
+
+      <main className="planner-main">
+        <h1>{title}</h1>
+        {children}
+        <section>
+          <h2>More free guides</h2>
+          <ul className="planner-tips">
+            {GUIDES.filter((guide) => guide.path !== path).map((guide) => (
+              <li key={guide.path}>
+                <a href={guide.path}>{guide.name}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="planner-end">
+          <h2>{endTitle}</h2>
+          <a className="planner-cta" href="/#waitlist">
+            Join the waitlist
+          </a>
+          <p className="planner-fine">Written by the Reasi team. Last updated {updated}.</p>
+        </section>
+      </main>
+
+      <footer className="legal-footer">
+        <span>Reasi AI, Australia</span>
+        <nav aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/support">Support</a>
+        </nav>
+      </footer>
+    </div>
+  )
+}
