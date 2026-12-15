@@ -9,5 +9,5 @@
     "target": "ES2022",
     "types": []
   },
-  "include": ["src/lib/waitlist.js"]
+  "include": ["src/lib/waitlist.js", "src/lib/signupSource.js"]
 }

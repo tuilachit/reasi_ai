@@ -2,9 +2,10 @@ import { useEffect } from 'react'
 import './LegalPage.css'
 
 const EFFECTIVE_DATE = '31 August 2026'
+const PRIVACY_UPDATED = '15 December 2026'
 const CONTACT_EMAIL = 'support@reasiai.com'
 
-function LegalLayout({ title, summary, children, showDate = true }) {
+function LegalLayout({ title, summary, children, showDate = true, date = EFFECTIVE_DATE }) {
   useEffect(() => {
     document.title = `${title} | Reasi`
     window.scrollTo(0, 0)
@@ -25,7 +26,7 @@ function LegalLayout({ title, summary, children, showDate = true }) {
         <p className="legal-kicker">Reasi legal</p>
         <h1>{title}</h1>
         <p className="legal-summary">{summary}</p>
-        {showDate && <p className="legal-date">Effective and last updated: {EFFECTIVE_DATE}</p>}
+        {showDate && <p className="legal-date">Effective and last updated: {date}</p>}
 
         <div className="legal-rule" />
         <article className="legal-content">{children}</article>
@@ -49,6 +50,7 @@ function PrivacyPolicy() {
   return (
     <LegalLayout
       title="Privacy Policy"
+      date={PRIVACY_UPDATED}
       summary="How Reasi collects, uses, stores, and deletes information when you plan meals and shop."
     >
       <section>
@@ -64,6 +66,7 @@ function PrivacyPolicy() {
         <h2>2. Information we collect</h2>
         <ul>
           <li><strong>Account information:</strong> your email address, user ID, sign-in provider, display name, and authentication status.</li>
+          <li><strong>Waitlist sign-ups:</strong> your email address, usual supermarket and suburb, and how you reached our website: the name of the site that linked to us, any campaign tag in the link, and the first page you opened.</li>
           <li><strong>Preferences:</strong> household size, grocery goals, food styles, dietary choices, selected store, and onboarding answers.</li>
           <li><strong>Planning and shopping data:</strong> generated meal plans, recipes, shopping lists, checked items, imported products, captured prices, and store-route information.</li>
           <li><strong>Photos and scans:</strong> product photos, barcode scans, and handwritten-list photos you choose to submit for processing.</li>
