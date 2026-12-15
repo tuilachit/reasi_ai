@@ -1,9 +1,11 @@
 import './LegalPage.css'
 import './ColesMealPlanner.css'
-import { GUIDES } from './lib/guides.js'
+import { findGuide, formatDate, GUIDES } from './lib/guides.js'
 
 // The header, waitlist ending and footer shared by every guide page.
-export default function GuidePage({ path, title, updated, endTitle, children }) {
+export default function GuidePage({ path, title, endTitle, children }) {
+  const guide = findGuide(path)
+  const lastUpdated = formatDate(guide.updated)
   return (
     <div className="legal-page planner">
       <header className="legal-header">
@@ -34,7 +36,7 @@ export default function GuidePage({ path, title, updated, endTitle, children }) 
           <a className="planner-cta" href="/#waitlist">
             Join the waitlist
           </a>
-          <p className="planner-fine">Written by the Reasi team. Last updated {updated}.</p>
+          <p className="planner-fine">Written by the Reasi team. Last updated {lastUpdated}.</p>
         </section>
       </main>
 

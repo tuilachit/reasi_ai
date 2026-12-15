@@ -172,7 +172,6 @@ export default function MealPlannerList() {
     <GuidePage
       path="/meal-planner-with-grocery-list"
       title="Meal planner with grocery list"
-      updated="14 December 2026"
       endTitle="Want dinners planned to your budget too?"
     >
       <p className="legal-summary">

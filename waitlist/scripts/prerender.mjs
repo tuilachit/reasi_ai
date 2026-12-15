@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import path from 'node:path'
 import { build } from 'vite'
 import { NOT_FOUND, ROUTES, SITE_URL } from '../src/lib/routes.js'
+import { findGuide } from '../src/lib/guides.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
@@ -13,20 +14,22 @@ const ssr = path.join(root, '.ssr')
 const escape = (s) =>
   s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
+const organization = {
+  '@type': 'Organization',
+  '@id': `${SITE_URL}/#organization`,
+  name: 'Reasi',
+  alternateName: 'Reasi AI',
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/logos/Logo.png`,
+  email: 'support@reasiai.com',
+  areaServed: 'AU',
+  sameAs: ['https://www.instagram.com/reasi_ai/', 'https://github.com/tuilachit/reasi_ai'],
+}
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${SITE_URL}/#organization`,
-      name: 'Reasi',
-      alternateName: 'Reasi AI',
-      url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/logos/Logo.png`,
-      email: 'support@reasiai.com',
-      areaServed: 'AU',
-      sameAs: ['https://www.instagram.com/reasi_ai/', 'https://github.com/tuilachit/reasi_ai'],
-    },
+    organization,
     {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
@@ -37,6 +40,44 @@ const structuredData = {
       publisher: { '@id': `${SITE_URL}/#organization` },
     },
   ],
+}
+
+// JSON inside a <script> tag: escape "<" so text can never close the tag early.
+const jsonForHtml = (data) => JSON.stringify(data).replace(/</g, '\\u003c')
+
+// Tells Google each guide is an article by Reasi, when it changed, and where it sits.
+function guideData(route) {
+  const guide = findGuide(route.path)
+  if (!guide) return null
+  const url = SITE_URL + route.path
+  const org = { '@id': `${SITE_URL}/#organization` }
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organization,
+      {
+        '@type': 'Article',
+        '@id': `${url}#article`,
+        headline: route.title.replace(/ \| Reasi$/, ''),
+        description: route.description,
+        url,
+        mainEntityOfPage: url,
+        image: `${SITE_URL}/og.png`,
+        inLanguage: 'en-AU',
+        datePublished: guide.published,
+        dateModified: guide.updated,
+        author: org,
+        publisher: org,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Reasi', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: guide.name, item: url },
+        ],
+      },
+    ],
+  }
 }
 
 function head(route) {
@@ -58,9 +99,8 @@ function head(route) {
     '<meta property="og:image:height" content="630" />',
     '<meta name="twitter:card" content="summary_large_image" />',
   )
-  if (route.path === '/') {
-    tags.push(`<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`)
-  }
+  const data = route.path === '/' ? structuredData : guideData(route)
+  if (data) tags.push(`<script type="application/ld+json">${jsonForHtml(data)}</script>`)
   return tags.join('\n    ')
 }
 
@@ -85,7 +125,11 @@ for (const route of [...ROUTES, NOT_FOUND]) {
   console.log(`prerendered ${file} (${Math.round(html.length / 1024)} KB)`)
 }
 
-const urls = ROUTES.map((r) => `  <url><loc>${SITE_URL}${r.path}</loc></url>`).join('\n')
+const urls = ROUTES.map((r) => {
+  const updated = findGuide(r.path)?.updated
+  const lastmod = updated ? `<lastmod>${updated}</lastmod>` : ''
+  return `  <url><loc>${SITE_URL}${r.path}</loc>${lastmod}</url>`
+}).join('\n')
 await writeFile(
   path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,

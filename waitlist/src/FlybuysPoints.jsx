@@ -32,7 +32,6 @@ export default function FlybuysPoints() {
     <GuidePage
       path="/flybuys-points-value"
       title="How much are Flybuys points worth?"
-      updated="14 December 2026"
       endTitle="Planning the shop before you scan the card?"
     >
       <p className="legal-summary">
