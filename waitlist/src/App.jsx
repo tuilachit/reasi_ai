@@ -10,8 +10,14 @@ import PrintableGroceryList from './PrintableGroceryList.jsx'
 import UnitPriceCalculator from './UnitPriceCalculator.jsx'
 import { GUIDES } from './lib/guides.js'
 import { normalisePath } from './lib/routes.js'
+import { getSource } from './lib/signupSource.js'
 import { supabase } from './lib/supabaseClient.js'
-import { formatWaitlistCount, validateWaitlistSignup } from './lib/waitlist.js'
+import {
+  DUPLICATE_EMAIL,
+  formatWaitlistCount,
+  insertSignup,
+  validateWaitlistSignup,
+} from './lib/waitlist.js'
 
 const MSG_SUPABASE_MISSING =
   'Supabase client is not configured. Please check your environment variables.'
@@ -208,16 +214,16 @@ function MarketingApp() {
   const activeStageData =
     lifecycleStages.find((stage) => stage.key === activeStage) ?? lifecycleStages[0]
 
-  async function insertWaitlistSignup(trimmedEmail, weeklySupermarket, weeklySuburb) {
+  async function insertWaitlistSignup(signup) {
     try {
-      const { error: insertError } = await supabase.from('waitlist_signups').insert({
-        email: trimmedEmail.toLowerCase(),
-        weekly_supermarket: weeklySupermarket,
-        weekly_suburb: weeklySuburb,
-      })
+      const insertError = await insertSignup(
+        (row) => supabase.from('waitlist_signups').insert(row),
+        signup,
+        getSource(),
+      )
 
       if (insertError) {
-        if (insertError.code === '23505') {
+        if (insertError.code === DUPLICATE_EMAIL) {
           return { ok: false, reason: 'duplicate' }
         }
         throw insertError
@@ -250,9 +256,8 @@ function MarketingApp() {
       return
     }
 
-    const { email, weeklySupermarket, weeklySuburb } = validation.value
     setWlSubmitting(true)
-    const result = await insertWaitlistSignup(email, weeklySupermarket, weeklySuburb)
+    const result = await insertWaitlistSignup(validation.value)
     setWlSubmitting(false)
 
     if (result.ok) {
