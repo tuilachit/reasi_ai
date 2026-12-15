@@ -1,0 +1,213 @@
+/* The printable grocery list. Only what the planner-* classes in ColesMealPlanner.css don't
+   cover. Every print rule is scoped to pages that contain .glist, because all CSS ships in one
+   bundle and other pages must print as before. */
+.glist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 32px;
+}
+
+.glist-groups + .glist-actions {
+  margin: 8px 0 0;
+}
+
+.glist-button {
+  margin: 0;
+  border: 0;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.glist-button--plain {
+  padding: 13px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  color: #f5f5f3;
+  background: transparent;
+}
+
+.glist-button--plain:hover {
+  border-color: #ffffff;
+}
+
+.glist-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.glist-button.planner-cta:disabled:hover {
+  background: #ffffff;
+}
+
+.glist-button:focus-visible {
+  outline: 3px solid #8ab4ff;
+  outline-offset: 3px;
+}
+
+.glist-groups {
+  columns: 3;
+  column-gap: 40px;
+}
+
+.glist-group {
+  min-width: 0;
+  margin: 0 0 28px;
+  padding: 0;
+  border: 0;
+  break-inside: avoid;
+}
+
+.glist-group legend {
+  margin-bottom: 6px;
+  padding: 0;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.glist-group label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #d6d6d2;
+  font-size: 16px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.glist-group label:has(:checked) {
+  color: #ffffff;
+}
+
+.glist-group input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #ffffff;
+}
+
+.glist-print {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .glist-groups {
+    columns: 2;
+    column-gap: 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  .glist-groups {
+    column-gap: 16px;
+  }
+
+  .glist-group label {
+    font-size: 15px;
+  }
+}
+
+/* A named page, so the A4 size and margins apply to this list only. */
+@page glist {
+  size: A4;
+  margin: 10mm;
+}
+
+@media print {
+  body:has(.glist),
+  #root:has(.glist),
+  .planner:has(.glist) {
+    min-height: 0;
+    color: #000000;
+    background: #ffffff;
+  }
+
+  .planner:has(.glist) .legal-header,
+  .planner:has(.glist) .legal-footer,
+  .planner:has(.glist) .planner-main > * {
+    display: none;
+  }
+
+  .planner:has(.glist) .planner-main {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    color: #000000;
+    font-size: 9pt;
+    line-height: 1.25;
+  }
+
+  .planner:has(.glist) .planner-main > .glist-print {
+    display: block;
+    page: glist;
+  }
+
+  .glist-print-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2mm 6mm;
+    margin-bottom: 3mm;
+    padding-bottom: 2mm;
+    border-bottom: 1.5pt solid #000000;
+    font-size: 10pt;
+  }
+
+  .planner-main .glist-print-head strong {
+    color: #000000;
+    font-size: 15pt;
+  }
+
+  .glist-print-cols {
+    columns: 3;
+    column-gap: 6mm;
+  }
+
+  .glist-print-group {
+    margin-bottom: 3mm;
+    break-inside: avoid;
+  }
+
+  .glist-print-name {
+    padding-bottom: 0.5mm;
+    border-bottom: 1pt solid #000000;
+    font-size: 9.5pt;
+    font-weight: 700;
+  }
+
+  .glist-print ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .glist-print li {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    min-height: 5mm;
+    border-bottom: 0.5pt solid #b0b0b0;
+  }
+
+  .glist-print li::before {
+    content: '';
+    flex: none;
+    width: 3mm;
+    height: 3mm;
+    border: 0.75pt solid #000000;
+    border-radius: 0.5mm;
+  }
+
+  .glist-print-foot {
+    margin-top: 2mm;
+    color: #555555;
+    font-size: 7.5pt;
+  }
+}

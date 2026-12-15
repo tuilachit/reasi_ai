@@ -194,7 +194,8 @@ export default function MealPlannerList() {
           </li>
           <li>
             <strong>Copy the list and check your kitchen.</strong> Delete what you already have, then
-            add breakfasts, lunches and household things.
+            add breakfasts, lunches and household things. The{' '}
+            <a href="/printable-grocery-list">printable grocery list</a> has those sorted by aisle.
           </li>
         </ol>
         <p className="planner-fine">
@@ -218,6 +219,8 @@ export default function MealPlannerList() {
           </li>
           <li>
             <strong>Bolognese and beef noodles.</strong> Buy one bigger pack of mince and split it.
+            The <a href="/unit-price-calculator">unit price calculator</a> shows whether the bigger
+            pack really costs less per kg.
           </li>
           <li>
             <strong>Quesadillas and tuna pasta bake.</strong> Both use frozen corn and grated cheese,

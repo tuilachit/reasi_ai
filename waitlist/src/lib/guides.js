@@ -26,6 +26,18 @@ export const GUIDES = [
     published: '2026-12-14',
     updated: '2026-12-14',
   },
+  {
+    path: '/printable-grocery-list',
+    name: 'Printable grocery list',
+    published: '2026-12-15',
+    updated: '2026-12-15',
+  },
+  {
+    path: '/unit-price-calculator',
+    name: 'Unit price calculator',
+    published: '2026-12-15',
+    updated: '2026-12-15',
+  },
 ]
 
 const MONTHS = [

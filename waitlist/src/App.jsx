@@ -6,6 +6,8 @@ import GroceryBudget from './GroceryBudget.jsx'
 import MealPlannerList from './MealPlannerList.jsx'
 import LegalPage from './LegalPage.jsx'
 import NotFound from './NotFound.jsx'
+import PrintableGroceryList from './PrintableGroceryList.jsx'
+import UnitPriceCalculator from './UnitPriceCalculator.jsx'
 import { GUIDES } from './lib/guides.js'
 import { normalisePath } from './lib/routes.js'
 import { supabase } from './lib/supabaseClient.js'
@@ -582,6 +584,14 @@ export default function App({ path: pathname }) {
 
   if (path === '/flybuys-points-value') {
     return <FlybuysPoints />
+  }
+
+  if (path === '/printable-grocery-list') {
+    return <PrintableGroceryList />
+  }
+
+  if (path === '/unit-price-calculator') {
+    return <UnitPriceCalculator />
   }
 
   if (path === '/privacy') {
