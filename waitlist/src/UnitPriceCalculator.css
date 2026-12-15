@@ -1,0 +1,109 @@
+/* The unit price calculator: up to three packs on the left, the answer on the right. */
+.unit-calc {
+  grid-template-columns: 1.6fr 1fr;
+}
+
+.unit-items {
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+}
+
+.unit-item {
+  min-width: 0;
+  padding: 14px 16px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+}
+
+.unit-item--best {
+  border-color: #ffffff;
+}
+
+.unit-item legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.unit-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #050505;
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.unit-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.9fr;
+  gap: 10px;
+}
+
+.unit-inputs label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: #c9c9c5;
+  font-size: 14px;
+}
+
+.unit-inputs div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+.unit-inputs div:focus-within {
+  border-color: #ffffff;
+}
+
+.unit-inputs input,
+.unit-inputs select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  color: #ffffff;
+  background: transparent;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit-inputs select option {
+  color: #050505;
+}
+
+.unit-line {
+  margin-top: 10px;
+  color: #c9c9c5;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  .unit-calc {
+    grid-template-columns: 1fr;
+  }
+
+  .unit-items {
+    padding: 18px 14px;
+  }
+
+  .unit-inputs {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .unit-inputs label:last-child {
+    grid-column: 1 / -1;
+  }
+}

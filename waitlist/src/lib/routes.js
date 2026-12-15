@@ -33,6 +33,18 @@ export const ROUTES = [
       '2,000 Flybuys points are worth $10 off at Coles. Enter your balance to see its value, the most you can take off one shop, and the rules on limits and expiry.',
   },
   {
+    path: '/printable-grocery-list',
+    title: 'Free Printable Grocery List, Sorted by Aisle | Reasi',
+    description:
+      'Tick what you need and print just those items, or print the blank list for the fridge. Sorted by supermarket section to fit one A4 page. Free, no sign-up.',
+  },
+  {
+    path: '/unit-price-calculator',
+    title: 'Unit Price Calculator: Which Pack Is Better Value? | Reasi',
+    description:
+      'Compare two or three packs per 100 g, kg, litre or item. Plus how unit pricing works in Australian supermarkets and when the shelf ticket won’t help.',
+  },
+  {
     path: '/privacy',
     title: 'Privacy Policy | Reasi',
     description:
