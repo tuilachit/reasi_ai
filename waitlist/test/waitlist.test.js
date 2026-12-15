@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   formatFlooredPlus,
+  formatWaitlistCount,
   validateWaitlistSignup,
   WAITLIST_ERRORS,
 } from '../src/lib/waitlist.js'
@@ -51,4 +52,13 @@ test('validateWaitlistSignup requires both shopping-location fields', () => {
     }),
     { ok: false, error: WAITLIST_ERRORS.locationRequired },
   )
+})
+
+test('formatWaitlistCount shows only real sign-ups and hides a count it cannot back up', () => {
+  assert.equal(formatWaitlistCount(30), '30+')
+  assert.equal(formatWaitlistCount(1), '1+')
+  assert.equal(formatWaitlistCount(0), null)
+  assert.equal(formatWaitlistCount(null), null)
+  assert.equal(formatWaitlistCount(undefined), null)
+  assert.equal(formatWaitlistCount('not-a-number'), null)
 })

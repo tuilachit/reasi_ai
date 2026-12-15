@@ -67,8 +67,6 @@ nav.nav-reveal {
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  opacity: 0;
-  animation: reasi-nav-fade 420ms ease-out both;
 }
 
 nav.nav-reveal::after {
@@ -187,6 +185,8 @@ nav.nav-reveal::after {
   padding: clamp(46px, 7vw, 94px) clamp(18px, 5vw, 64px) clamp(48px, 6vw, 76px);
   background: #050505;
   isolation: isolate;
+  /* The tilted logo hangs past the right edge; keep it from widening the page on phones. */
+  overflow-x: clip;
 }
 
 .brand-watermark {
@@ -235,6 +235,8 @@ nav.nav-reveal::after {
 }
 
 .hero-left {
+  width: 100%;
+  min-width: 0;
   max-width: 560px;
   justify-self: end;
   display: flex;
@@ -256,22 +258,20 @@ nav.nav-reveal::after {
   font-weight: 800;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  opacity: 0;
-  animation: reasi-hero-eyebrow-in 620ms ease-out both;
 }
 
 .hero-left > h1 {
   color: #ffffff;
   font-family: var(--font-display);
-  font-size: clamp(76px, 13.8vw, 178px);
+  /* Two-column layout: sized to its column so the longest word ("GROCERY", about 4.3em wide)
+     never runs under the phone preview. The one-column layout (980px and below) restores its own size. */
+  font-size: clamp(76px, 8.6vw, 126px);
   font-weight: 950;
   letter-spacing: -0.08em;
   line-height: 0.88;
   text-transform: uppercase;
   text-wrap: balance;
   text-shadow: none;
-  opacity: 0;
-  animation: reasi-hero-h1-in 720ms ease-out 90ms both;
 }
 
 .hero-desc {
@@ -282,12 +282,31 @@ nav.nav-reveal::after {
   line-height: 1.45;
   letter-spacing: -0.035em;
   text-wrap: pretty;
-  opacity: 0;
-  animation: reasi-hero-desc-in 620ms ease-out 180ms both;
 }
 
 .hero-desc-short {
   display: none;
+}
+
+/* Link to the free planner, shown under the intro on every screen size. */
+.hero-try {
+  max-width: 450px;
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+
+.hero-try a {
+  color: #ffffff;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero-try a::after {
+  content: " \2192";
 }
 
 .hero-actions {
@@ -295,8 +314,6 @@ nav.nav-reveal::after {
   align-items: center;
   gap: 18px;
   margin-top: 36px;
-  opacity: 0;
-  animation: reasi-hero-form-in 620ms ease-out 270ms both;
 }
 
 .hero-secondary {
@@ -314,8 +331,6 @@ nav.nav-reveal::after {
   gap: 10px;
   max-width: 520px;
   margin-top: 34px;
-  opacity: 0;
-  animation: reasi-hero-form-in 620ms ease-out 410ms both;
 }
 
 .trust-strip span {
@@ -352,8 +367,6 @@ nav.nav-reveal::after {
 
 .hero-form {
   margin-top: 36px;
-  opacity: 0;
-  animation: reasi-hero-form-in 620ms ease-out 270ms both;
 }
 
 .hero-email,
@@ -424,8 +437,6 @@ nav.nav-reveal::after {
   color: rgba(255, 255, 255, 0.54);
   font-size: 13px;
   letter-spacing: 0;
-  opacity: 0;
-  animation: reasi-hero-note-in 520ms ease-out 360ms both;
 }
 
 .hero-metrics {
@@ -435,8 +446,6 @@ nav.nav-reveal::after {
   width: 100%;
   max-width: 470px;
   margin-top: 22px;
-  opacity: 0;
-  animation: reasi-hero-form-in 620ms ease-out 410ms both;
 }
 
 .hero-metrics div {
@@ -1969,6 +1978,8 @@ footer {
 }
 
 .footer-copy {
+  display: grid;
+  gap: 4px;
   font-size: 13px;
   letter-spacing: 0;
 }
@@ -2001,6 +2012,54 @@ footer {
 @keyframes reasi-hero-note-in {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+/* Top bar and hero fade-in, only for visitors who haven't asked for less motion. The text is visible by
+   default, so it can't stay hidden if animations are off, and reduced motion shows it at once. */
+@media (prefers-reduced-motion: no-preference) {
+  nav.nav-reveal {
+    animation: reasi-nav-fade 420ms ease-out both;
+  }
+
+  .hero-eyebrow {
+    animation: reasi-hero-eyebrow-in 620ms ease-out both;
+  }
+
+  .hero-left > h1 {
+    animation: reasi-hero-h1-in 720ms ease-out 90ms both;
+  }
+
+  .hero-desc {
+    animation: reasi-hero-desc-in 620ms ease-out 180ms both;
+  }
+
+  .hero-try {
+    animation: reasi-hero-desc-in 620ms ease-out 220ms both;
+  }
+
+  .hero-actions {
+    animation: reasi-hero-form-in 620ms ease-out 270ms both;
+  }
+
+  .trust-strip {
+    animation: reasi-hero-form-in 620ms ease-out 410ms both;
+  }
+
+  .hero-form {
+    animation: reasi-hero-form-in 620ms ease-out 270ms both;
+  }
+
+  .hero-form-note {
+    animation: reasi-hero-note-in 520ms ease-out 360ms both;
+  }
+
+  .hero-metrics {
+    animation: reasi-hero-form-in 620ms ease-out 410ms both;
+  }
+
+  .hero-desc-short {
+    animation: reasi-hero-desc-in 620ms ease-out 180ms both;
+  }
 }
 
 @keyframes reasi-phone-in {
@@ -2087,6 +2146,10 @@ footer {
   .hero {
     grid-template-columns: 1fr;
     min-height: auto;
+  }
+
+  .hero-left > h1 {
+    font-size: clamp(76px, 13.8vw, 178px);
   }
 
   .hero-left {
@@ -2243,8 +2306,6 @@ footer {
     font-size: 17px;
     line-height: 1.35;
     letter-spacing: -0.04em;
-    opacity: 0;
-    animation: reasi-hero-desc-in 620ms ease-out 180ms both;
   }
 
   .hero-form {
