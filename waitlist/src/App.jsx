@@ -9,77 +9,76 @@ import NotFound from './NotFound.jsx'
 import { GUIDES } from './lib/guides.js'
 import { normalisePath } from './lib/routes.js'
 import { supabase } from './lib/supabaseClient.js'
-import { formatFlooredPlus, validateWaitlistSignup } from './lib/waitlist.js'
+import { formatWaitlistCount, validateWaitlistSignup } from './lib/waitlist.js'
 
 const MSG_SUPABASE_MISSING =
   'Supabase client is not configured. Please check your environment variables.'
 const MSG_ALREADY_ON_LIST = "Looks like you're already on the list!"
 const MSG_SUBMIT_FAILED =
   'Something went wrong submitting the form. Please try again in a moment.'
-const DEFAULT_WAITLIST_COUNT = 100
 
 const lifecycleStages = [
   {
     key: 'plan',
     label: 'Plan',
     title: 'A week of meals, already decided.',
-    body: 'Reasi builds meals around your budget, time, household, and what you actually like eating.',
-    meta: '$68.40 weekly shop',
+    body: 'Reasi builds meals around your budget, how many you cook for, and what you like to eat.',
+    meta: 'Example week: $68.40',
     items: ['Thai Green Curry', 'Salmon with Greens', 'Shakshuka'],
   },
   {
     key: 'swap',
     label: 'Swap',
-    title: 'Cheaper, healthier, smarter alternatives.',
-    body: 'When an item is expensive, unavailable, or not worth it, the agent suggests the next best move.',
-    meta: '3 smarter swaps found',
-    items: ['Greek yoghurt for cream', 'Frozen berries for fresh', 'Brown rice for jasmine'],
+    title: 'Swap anything that doesn\'t suit you.',
+    body: 'Not keen on a product? Swap it for another one at your store, add your own items, or snap a photo of a handwritten list.',
+    meta: 'Your list, your call',
+    items: ['Swap a product', 'Add your own items', 'Snap a handwritten list'],
   },
   {
     key: 'list',
     label: 'List',
     title: 'One list with no duplicate thinking.',
-    body: 'Ingredients, pantry staples, quantities, repeats, and missing basics are handled together.',
-    meta: '18 items handled',
+    body: 'The week\'s ingredients go on one list, matched to Coles products with pack sizes and estimated prices.',
+    meta: 'Example list: 18 items',
     items: ['Protein', 'Produce', 'Pantry'],
   },
   {
     key: 'shop',
     label: 'Shop',
-    title: 'Checkout-ready before you open the store.',
-    body: 'Your cart is prepared with the total visible, ready for approval instead of another rebuild.',
-    meta: 'Ready to approve',
-    items: ['Review total', 'Approve swaps', 'Send to cart'],
+    title: 'One list, in the order you walk the shop.',
+    body: 'Tick items off as they go in the trolley and watch the estimated total update. Reasi doesn\'t place the order: you shop as usual.',
+    meta: 'Aisle order',
+    items: ['Tick off items', 'Watch the total', 'Finish the shop'],
   },
   {
-    key: 'cook',
-    label: 'Cook',
-    title: 'The routine gets easier every week.',
-    body: 'Reasi remembers what worked, what expired, what you skipped, and what should come back.',
-    meta: 'Learns your rhythm',
-    items: ['Remember favourites', 'Track pantry', 'Bring back wins'],
+    key: 'spend',
+    label: 'Spend',
+    title: 'See where the money went.',
+    body: 'Finish a shop and Reasi keeps the total: this week against your budget, spending by category, and how many weeks you stayed on target.',
+    meta: 'Week vs budget',
+    items: ['Total vs budget', 'Spend by category', 'Weeks on target'],
   },
 ]
 
 const featureRows = [
   {
     title: 'Adapts to your real life',
-    body: 'Dietary preferences, budget, time, family size, and chaotic weeks are treated as inputs, not edge cases.',
+    body: 'Your budget, how many you cook for, and what you like to eat shape every plan.',
   },
   {
     title: 'Keeps you in control',
-    body: 'Approve checkout, edit swaps, set budget, and override anything before the shop is handled.',
+    body: 'Set the budget, swap any product, add your own items, and change the list before you shop.',
   },
   {
-    title: 'Gets smarter',
-    body: 'The agent learns what you buy, what you waste, what you cook, and what you never want again.',
+    title: 'Shows where it went',
+    body: 'After each shop, see the total against your budget, where the money went by category, and one practical change for your next shop.',
   },
 ]
 
 const proofStats = [
-  ['40 min', 'saved on weekly planning'],
-  ['18 items', 'handled before checkout'],
-  ['1 flow', 'from plan to cart'],
+  ['1 budget', 'set by you, every week'],
+  ['1 list', 'in the order you walk the shop'],
+  ['4 stores', 'Coles in Sydney to start'],
 ]
 
 const appScreens = [
@@ -131,7 +130,7 @@ function NativePhone({ screen, compact = false }) {
 function MarketingApp() {
   const wlEmailRef = useRef(null)
   const [activeStage, setActiveStage] = useState(lifecycleStages[0].key)
-  const [rowCount, setRowCount] = useState(DEFAULT_WAITLIST_COUNT)
+  const [rowCount, setRowCount] = useState(null)
   const [extraAfterSuccess, setExtraAfterSuccess] = useState(0)
   const [wlEmail, setWlEmail] = useState('')
   const [wlSupermarket, setWlSupermarket] = useState('')
@@ -145,7 +144,6 @@ function MarketingApp() {
 
     async function loadCount() {
       if (!supabase) {
-        setRowCount(DEFAULT_WAITLIST_COUNT)
         return
       }
 
@@ -157,12 +155,11 @@ function MarketingApp() {
 
       if (error) {
         console.warn('Waitlist count query failed:', error.message)
-        setRowCount(DEFAULT_WAITLIST_COUNT)
         return
       }
 
       const n = typeof data === 'string' ? parseInt(data, 10) : data
-      setRowCount(Number.isFinite(n) ? DEFAULT_WAITLIST_COUNT + n : DEFAULT_WAITLIST_COUNT)
+      if (Number.isFinite(n)) setRowCount(n)
     }
 
     loadCount()
@@ -205,7 +202,7 @@ function MarketingApp() {
     return () => observer.disconnect()
   }, [])
 
-  const countStrong = formatFlooredPlus(rowCount + extraAfterSuccess)
+  const countStrong = rowCount === null ? null : formatWaitlistCount(rowCount + extraAfterSuccess)
   const activeStageData =
     lifecycleStages.find((stage) => stage.key === activeStage) ?? lifecycleStages[0]
 
@@ -279,9 +276,6 @@ function MarketingApp() {
           <a href="#waitlist">Waitlist</a>
         </div>
         <div className="nav-right">
-          <button type="button" className="nav-login">
-            Log in
-          </button>
           <button type="button" className="nav-cta" onClick={() => focusEmail(wlEmailRef)}>
             Join waitlist
           </button>
@@ -291,14 +285,20 @@ function MarketingApp() {
       <section className="hero">
         <img className="brand-watermark brand-watermark--hero" src="/logos/Logo.webp" alt="" aria-hidden="true" />
         <div className="hero-left">
-          <p className="hero-eyebrow">Budget meal planner and grocery list app</p>
-          <h1>Groceries handled by an agent you trust.</h1>
+          <p className="hero-eyebrow">Budget meal planner for Coles shoppers in Sydney</p>
+          <h1>Budget dinners. One grocery list.</h1>
           <p className="hero-desc">
             Set a weekly grocery budget. Reasi plans the week&apos;s dinners to fit it, builds one
-            shopping list, and shows what you spent. Starting with Coles shoppers in Sydney.
+            grocery list with estimated prices, and shows what you spent. Starting with Coles shoppers
+            in Sydney. The app isn&apos;t out yet: join the waitlist.
           </p>
           <p className="hero-desc-short">
-            Set a budget. Get the week&apos;s dinners and one shopping list. Starting with Coles in Sydney.
+            Set a budget. Get the week&apos;s dinners and one grocery list. Starting with Coles in
+            Sydney. Not out yet: join the waitlist.
+          </p>
+          <p className="hero-try">
+            Planning this week now?{' '}
+            <a href="/meal-planner-with-grocery-list">Try the free meal planner with grocery list</a>
           </p>
 
           <div className="hero-actions">
@@ -322,20 +322,20 @@ function MarketingApp() {
 
         <div className="hero-right hero-preview">
           <div className="canvas-topline">
-            <span>Reasi beta</span>
-            <strong>Your shop is handled</strong>
+            <span>Illustrative example</span>
+            <strong>Not real results</strong>
           </div>
           <NativePhone screen={appScreens[2]} compact />
           <div className="preview-stack" aria-hidden="true">
             <div className="preview-card preview-card--plan">
-              <span>This week</span>
+              <span>Example week</span>
               <strong>$68.40</strong>
-              <p>Thai Green Curry, Salmon with Greens, Shakshuka</p>
+              <p>Example meals: Thai Green Curry, Salmon with Greens, Shakshuka</p>
             </div>
             <div className="preview-card preview-card--cart">
-              <span>Checkout</span>
-              <strong>18 items ready</strong>
-              <p>3 swaps found. Total visible before approval.</p>
+              <span>Example list</span>
+              <strong>18 items</strong>
+              <p>For illustration only, not real prices.</p>
             </div>
           </div>
         </div>
@@ -370,7 +370,7 @@ function MarketingApp() {
         </div>
         <div className="section-heading reveal" data-reveal-ratio="0.45">
           <p>Full grocery lifecycle</p>
-          <h2>Agents that automate your full grocery lifecycle.</h2>
+          <h2>From budget to finished shop, in one app.</h2>
         </div>
 
         <div className="lifecycle-grid">
@@ -408,7 +408,7 @@ function MarketingApp() {
         <div className="feature-editorial">
           <div className="feature-heading reveal" data-reveal-ratio="0.5">
             <p>Built for real households</p>
-            <h2>Not a template. A grocery agent that learns the household.</h2>
+            <h2>Not a template. A plan built around your budget and your household.</h2>
           </div>
 
           <div className="feature-signal reveal" aria-hidden="true" data-reveal-ratio="0.45">
@@ -416,9 +416,9 @@ function MarketingApp() {
             <span>Life</span>
             <div className="signal-wheel">
               <i>Budget</i>
-              <i>Time</i>
+              <i>Prices</i>
               <i>Diet</i>
-              <i>Pantry</i>
+              <i>List</i>
               <i>Store</i>
               <i>Family</i>
             </div>
@@ -459,9 +459,15 @@ function MarketingApp() {
         <img className="brand-watermark brand-watermark--waitlist" src="/logos/Logo.webp" alt="" aria-hidden="true" />
         <div className="final-copy">
           <p className="wl-count">
-            Join <strong id="count-num">{countStrong}</strong> others on the waitlist.
+            {countStrong ? (
+              <>
+                Join <strong id="count-num">{countStrong}</strong> others on the waitlist.
+              </>
+            ) : (
+              'Join the waitlist.'
+            )}
           </p>
-          <span>Get early access before everyone else starts shopping this way.</span>
+          <span>The Reasi app isn&apos;t out yet.</span>
         </div>
         <div
           id="wl-form-wrap"
@@ -533,14 +539,17 @@ function MarketingApp() {
             </svg>
           </div>
           <h3>You&apos;re on the list.</h3>
-          <p>We&apos;ll be in touch when your grocery agent is ready.</p>
+          <p>Thanks for joining the Reasi waitlist.</p>
         </div>
-        <p className="wl-fine">No spam. Unsubscribe any time.</p>
+        <p className="wl-fine">To be removed from the waitlist, email support@reasiai.com.</p>
       </section>
 
       <footer>
         <img className="footer-logo" src="/logos/Logo.webp" alt="Reasi" />
-        <span className="footer-copy">© 2025 Reasi AI · Australia</span>
+        <div className="footer-copy">
+          <span>© 2025 Reasi AI · Australia</span>
+          <span>Reasi is independent and not affiliated with Coles.</span>
+        </div>
         <nav className="footer-legal" aria-label="Footer">
           {GUIDES.map(({ path, name }) => (
             <a key={path} href={path}>

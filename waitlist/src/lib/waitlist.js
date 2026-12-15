@@ -17,6 +17,20 @@ export function formatFlooredPlus(count) {
 }
 
 /**
+ * The waitlist number shown on the homepage: real sign-ups only, or null when there's
+ * nothing true to show (count not loaded, invalid, or zero), so the page says "Join the waitlist."
+ * @param {unknown} count
+ * @returns {string | null}
+ */
+export function formatWaitlistCount(count) {
+  const numericCount = Number(count)
+  if (count === null || count === undefined || !Number.isFinite(numericCount) || numericCount < 1) {
+    return null
+  }
+  return formatFlooredPlus(numericCount)
+}
+
+/**
  * @typedef {{
  *   email: string,
  *   weeklySupermarket: string,
