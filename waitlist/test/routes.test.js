@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { GUIDES } from '../src/lib/guides.js'
+import { formatDate, GUIDES } from '../src/lib/guides.js'
 import { normalisePath, NOT_FOUND, ROUTES } from '../src/lib/routes.js'
 
 test('every page has its own title and a description that fits a search result', () => {
@@ -26,4 +26,19 @@ test('every guide we link to is a published page', () => {
 test('normalisePath ignores trailing slashes', () => {
   assert.equal(normalisePath('/'), '/')
   assert.equal(normalisePath('/privacy/'), '/privacy')
+})
+
+test('every guide has real dates, and was not changed before it was published', () => {
+  for (const guide of GUIDES) {
+    for (const date of [guide.published, guide.updated]) {
+      assert.match(date, /^\d{4}-\d{2}-\d{2}$/, guide.path)
+      assert.equal(new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10), date, guide.path)
+    }
+    assert.ok(guide.updated >= guide.published, guide.path)
+  }
+})
+
+test('formatDate writes dates the Australian way', () => {
+  assert.equal(formatDate('2026-12-14'), '14 December 2026')
+  assert.equal(formatDate('2027-01-04'), '4 January 2027')
 })

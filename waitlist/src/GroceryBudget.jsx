@@ -64,7 +64,6 @@ export default function GroceryBudget() {
     <GuidePage
       path="/weekly-grocery-budget"
       title="How much should groceries cost for one person a week?"
-      updated="14 December 2026"
       endTitle="Want dinners planned to your number?"
     >
       <p className="legal-summary">

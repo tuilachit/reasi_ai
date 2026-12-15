@@ -80,7 +80,6 @@ export default function ColesMealPlanner() {
     <GuidePage
       path="/coles-meal-planner"
       title="Coles meal planner for your weekly budget"
-      updated="14 December 2026"
       endTitle="Want a week planned to your own budget?"
     >
       <p className="legal-summary">
