@@ -87,7 +87,7 @@ export default function ColesMealPlanner() {
         then gives you one shopping list. It&apos;s starting with four Coles stores in Sydney, and
         you can join the waitlist now.
       </p>
-      <a className="planner-cta" href="/#waitlist">
+      <a className="planner-cta" href="#waitlist">
         Join the waitlist
       </a>
       <p className="planner-fine">

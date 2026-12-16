@@ -1,0 +1,80 @@
+/* The waitlist form at the end of every guide page. */
+.signup {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 620px;
+  margin-top: 28px;
+}
+
+.signup label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  color: #e8e8e5;
+  font-size: 15px;
+}
+
+.signup-email,
+.signup .planner-cta,
+.signup-error,
+.signup .planner-fine {
+  grid-column: 1 / -1;
+}
+
+.signup input {
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  color: #ffffff;
+  background: transparent;
+  font: inherit;
+  font-size: 17px;
+}
+
+.signup .planner-cta {
+  justify-self: start;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.signup .planner-cta:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.signup button:focus-visible {
+  outline: 3px solid #8ab4ff;
+  outline-offset: 3px;
+}
+
+.planner-main .signup-error {
+  margin: 0;
+  color: #ffb4a8;
+  font-size: 16px;
+}
+
+/* Focus lands here only so screen readers read it out, so it needs no focus ring. */
+.planner-main .signup-done {
+  margin-top: 24px;
+  outline: none;
+}
+
+/* The header stays on screen, so stop it covering the heading when a link jumps here. */
+.planner-end {
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 480px) {
+  .signup {
+    grid-template-columns: 1fr;
+  }
+
+  .signup .planner-cta {
+    justify-self: stretch;
+  }
+}
