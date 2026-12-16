@@ -12,18 +12,7 @@ import { GUIDES } from './lib/guides.js'
 import { normalisePath } from './lib/routes.js'
 import { getSource } from './lib/signupSource.js'
 import { supabase } from './lib/supabaseClient.js'
-import {
-  DUPLICATE_EMAIL,
-  formatWaitlistCount,
-  insertSignup,
-  validateWaitlistSignup,
-} from './lib/waitlist.js'
-
-const MSG_SUPABASE_MISSING =
-  'Supabase client is not configured. Please check your environment variables.'
-const MSG_ALREADY_ON_LIST = "Looks like you're already on the list!"
-const MSG_SUBMIT_FAILED =
-  'Something went wrong submitting the form. Please try again in a moment.'
+import { formatWaitlistCount, submitSignup } from './lib/waitlist.js'
 
 const lifecycleStages = [
   {
@@ -214,62 +203,27 @@ function MarketingApp() {
   const activeStageData =
     lifecycleStages.find((stage) => stage.key === activeStage) ?? lifecycleStages[0]
 
-  async function insertWaitlistSignup(signup) {
-    try {
-      const insertError = await insertSignup(
-        (row) => supabase.from('waitlist_signups').insert(row),
-        signup,
-        getSource(),
-      )
-
-      if (insertError) {
-        if (insertError.code === DUPLICATE_EMAIL) {
-          return { ok: false, reason: 'duplicate' }
-        }
-        throw insertError
-      }
-
-      return { ok: true }
-    } catch (submitError) {
-      console.error('Failed to add email to waitlist:', submitError)
-      return { ok: false, reason: 'generic' }
-    }
-  }
-
   const onWlSubmit = async (e) => {
     e.preventDefault()
-
-    const validation = validateWaitlistSignup({
-      email: wlEmail,
-      weeklySupermarket: wlSupermarket,
-      weeklySuburb: wlSuburb,
-    })
-
-    if (!validation.ok) {
-      setWlError(validation.error)
-      return
-    }
-
     setWlError('')
-    if (!supabase) {
-      setWlError(MSG_SUPABASE_MISSING)
-      return
-    }
-
     setWlSubmitting(true)
-    const result = await insertWaitlistSignup(validation.value)
+    const result = await submitSignup(
+      supabase,
+      { email: wlEmail, weeklySupermarket: wlSupermarket, weeklySuburb: wlSuburb },
+      getSource(),
+    )
     setWlSubmitting(false)
 
-    if (result.ok) {
-      setWlSuccess(true)
-      setWlEmail('')
-      setWlSupermarket('')
-      setWlSuburb('')
-      setExtraAfterSuccess((n) => n + 1)
+    if (!result.ok) {
+      setWlError(result.error)
       return
     }
 
-    setWlError(result.reason === 'duplicate' ? MSG_ALREADY_ON_LIST : MSG_SUBMIT_FAILED)
+    setWlSuccess(true)
+    setWlEmail('')
+    setWlSupermarket('')
+    setWlSuburb('')
+    setExtraAfterSuccess((n) => n + 1)
   }
 
   return (

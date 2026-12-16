@@ -1,5 +1,6 @@
 import './LegalPage.css'
 import './ColesMealPlanner.css'
+import SignupForm from './SignupForm.jsx'
 import { findGuide, formatDate, GUIDES } from './lib/guides.js'
 
 // The header, waitlist ending and footer shared by every guide page.
@@ -12,7 +13,7 @@ export default function GuidePage({ path, title, endTitle, children }) {
         <a className="legal-brand" href="/" aria-label="Reasi home">
           <img src="/logos/Logo.webp" alt="Reasi" />
         </a>
-        <a className="planner-cta planner-cta--small" href="/#waitlist">
+        <a className="planner-cta planner-cta--small" href="#waitlist">
           Join waitlist
         </a>
       </header>
@@ -31,11 +32,14 @@ export default function GuidePage({ path, title, endTitle, children }) {
           </ul>
         </section>
 
-        <section className="planner-end">
+        <section className="planner-end" id="waitlist">
           <h2>{endTitle}</h2>
-          <a className="planner-cta" href="/#waitlist">
-            Join the waitlist
-          </a>
+          <p>
+            Reasi plans the week&apos;s dinners to your budget and puts them on one grocery list. The
+            iPhone app isn&apos;t out yet, and it starts with four Coles stores in Sydney. Join the
+            waitlist here.
+          </p>
+          <SignupForm />
           <p className="planner-fine">Written by the Reasi team. Last updated {lastUpdated}.</p>
         </section>
       </main>

@@ -6,6 +6,9 @@ export const DUPLICATE_EMAIL = '23505'
 export const WAITLIST_ERRORS = {
   invalidEmail: 'Enter a valid email address.',
   locationRequired: 'Tell us your weekly supermarket and suburb.',
+  notConfigured: 'Supabase client is not configured. Please check your environment variables.',
+  duplicate: "Looks like you're already on the list!",
+  failed: 'Something went wrong submitting the form. Please try again in a moment.',
 }
 
 /**
@@ -94,4 +97,32 @@ export async function insertSignup(insert, signup, source) {
 
   console.warn('Waitlist source was not saved:', error)
   return (await insert(row)).error
+}
+
+/**
+ * Checks a sign-up and saves it. Every sign-up form uses this, so they share the same rules and
+ * messages. Never throws.
+ * @param {{ from: (table: string) => { insert: (row: Record<string, unknown>) => PromiseLike<{ error: { code?: string } | null }> } } | null} client
+ * @param {{ email: unknown, weeklySupermarket: unknown, weeklySuburb: unknown }} input
+ * @param {import('./signupSource.js').SignupSource | null} source
+ * @returns {Promise<{ ok: true } | { ok: false, error: string }>}
+ */
+export async function submitSignup(client, input, source) {
+  const validation = validateWaitlistSignup(input)
+  if (!validation.ok) return validation
+  if (!client) return { ok: false, error: WAITLIST_ERRORS.notConfigured }
+
+  try {
+    const error = await insertSignup(
+      (row) => client.from('waitlist_signups').insert(row),
+      validation.value,
+      source,
+    )
+    if (!error) return { ok: true }
+    if (error.code === DUPLICATE_EMAIL) return { ok: false, error: WAITLIST_ERRORS.duplicate }
+    throw error
+  } catch (error) {
+    console.error('Failed to add email to waitlist:', error)
+    return { ok: false, error: WAITLIST_ERRORS.failed }
+  }
 }
