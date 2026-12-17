@@ -178,7 +178,8 @@ export default function PrintableGroceryList() {
             <strong>Plan dinners before you write anything.</strong> Dinners are most of the shop.
             Pick them, then list what each one needs. Our{' '}
             <a href="/meal-planner-with-grocery-list">meal planner with grocery list</a> lets you
-            pick dinners and makes the list for you.
+            pick dinners and makes the list for you, or write them on our{' '}
+            <a href="/printable-meal-planner">printable meal planner</a>.
           </li>
           <li>
             <strong>Write amounts, not just names.</strong> &ldquo;2 onions&rdquo; stops you
