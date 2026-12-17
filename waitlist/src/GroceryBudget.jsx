@@ -32,6 +32,16 @@ const absSpending = [
   ['Couple with dependent children', '$222', '$106', '$36'],
 ]
 
+// ABS table 9.3A again. Cleaning: dishwashing, laundry, toilet and other cleaners, polishes. Paper
+// and wraps: toilet paper, tissues, paper towels, food wrap, bin bags. Toiletries: soap, deodorant,
+// hair care, other toiletries and cosmetics.
+const absCleaning = [
+  ['One person', '$1.93', '$1.57', '$4.54'],
+  ['Couple only', '$3.82', '$3.18', '$10.18'],
+  ['Single parent with dependent children', '$2.94', '$2.68', '$9.64'],
+  ['Couple with dependent children', '$5.08', '$4.41', '$15.95'],
+]
+
 function Table({ caption, head, rows }) {
   return (
     <table className="grocery-table">
@@ -68,11 +78,14 @@ export default function GroceryBudget() {
     >
       <p className="legal-summary">
         In two 2026 surveys, Australians living alone said they spend about $121 to $152 a week on
-        groceries. Couples said $174 to $200, and couples with children $257 to $274.
+        groceries. Couples said $174 to $200, and couples with children $257 to $274.{' '}
+        <a href="#cleaning">Cleaning supplies</a> are a small part: we&apos;d allow about $6 a week on
+        top of a $120 food budget.
       </p>
       <p className="planner-fine">
         That&apos;s what people say they spend, not what you should spend. There is no official right
-        amount in the sources below. We checked every figure on 14 December 2026.
+        amount in the sources below. We checked the cleaning figures on 17 December 2026 and the rest on
+        14 December 2026.
       </p>
 
       <section>
@@ -116,8 +129,8 @@ export default function GroceryBudget() {
         />
         <p>
           The study reports fortnights. We halved them. The diet leaves out alcohol, takeaway and
-          junk food. The study prices food and drink, so allow extra for cleaning products and
-          toiletries.
+          junk food. The study prices food and drink, so allow extra for{' '}
+          <a href="#cleaning">cleaning products and toiletries</a>.
         </p>
         <p>
           It used popular brands at full price and assumed no food is wasted. Specials and store
@@ -130,12 +143,42 @@ export default function GroceryBudget() {
         </p>
       </section>
 
+      <section id="cleaning">
+        <h2>How much should you allow for cleaning supplies?</h2>
+        <p>
+          For one person, <strong>about 5 cents for every dollar you spend on food at home</strong>.
+          On a $120 food budget that&apos;s about $6 a week for cleaning, laundry, toilet paper,
+          wraps and bin bags. Add toiletries and cosmetics and it&apos;s about $14.
+        </p>
+        <p>
+          That&apos;s our sum, not a survey answer. It comes from the latest detailed{' '}
+          <a href={ABS_SPENDING}>household spending survey</a> by the Australian Bureau of Statistics
+          (ABS), which is from 2015-16. The dollars are old, so we used the share. It was about 4 to 5
+          cents for the other households in the table too.
+        </p>
+        <Table
+          caption="Average weekly spending in 2015-16, not adjusted for inflation"
+          head={['Household', 'Cleaning and laundry', 'Paper, wraps and bin bags', 'Toiletries and cosmetics']}
+          rows={absCleaning}
+        />
+        <p>
+          We added up the survey&apos;s separate items, such as dishwashing and laundry detergent,
+          toilet paper and shampoo. Prices may have moved differently for food and cleaning products
+          since then, so use it as a starting point.
+        </p>
+        <p>
+          <strong>Expect it to be lumpy.</strong> Laundry liquid and toilet paper last for weeks, so
+          you might buy several in one shop and none in the next. Putting a few dollars aside each
+          week covers the big ones. To see which pack is better value, use our{' '}
+          <a href="/unit-price-calculator">unit price calculator</a>.
+        </p>
+      </section>
+
       <section>
         <h2>How much goes on eating out and alcohol?</h2>
         <p>
-          The Australian Bureau of Statistics (ABS) splits these out, but its{' '}
-          <a href={ABS_SPENDING}>latest detailed household spending survey</a> is from 2015-16. Use it
-          to see how spending divides up, not as today&apos;s prices.
+          The same <a href={ABS_SPENDING}>ABS survey from 2015-16</a> splits these out. Use it to see
+          how spending divides up, not as today&apos;s prices.
         </p>
         <Table
           caption="Average weekly spending in 2015-16, not adjusted for inflation"
@@ -144,7 +187,8 @@ export default function GroceryBudget() {
         />
         <p>
           Food at home is our sum: all food and non-alcoholic drinks, less meals out and fast food.
-          Alcohol includes drinks bought at venues. Cleaning products are counted elsewhere.
+          Alcohol includes drinks bought at venues. Cleaning products are in the{' '}
+          <a href="#cleaning">table above</a>.
         </p>
         <p>
           For one person, meals out were about a third of all food spending. If your number looks

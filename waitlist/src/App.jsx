@@ -7,6 +7,7 @@ import MealPlannerList from './MealPlannerList.jsx'
 import LegalPage from './LegalPage.jsx'
 import NotFound from './NotFound.jsx'
 import PrintableGroceryList from './PrintableGroceryList.jsx'
+import PrintableMealPlanner from './PrintableMealPlanner.jsx'
 import UnitPriceCalculator from './UnitPriceCalculator.jsx'
 import { GUIDES } from './lib/guides.js'
 import { normalisePath } from './lib/routes.js'
@@ -547,6 +548,10 @@ export default function App({ path: pathname }) {
 
   if (path === '/printable-grocery-list') {
     return <PrintableGroceryList />
+  }
+
+  if (path === '/printable-meal-planner') {
+    return <PrintableMealPlanner />
   }
 
   if (path === '/unit-price-calculator') {

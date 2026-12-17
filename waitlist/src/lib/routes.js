@@ -24,7 +24,7 @@ export const ROUTES = [
     path: '/weekly-grocery-budget',
     title: 'Weekly Grocery Budget for 1, 2 or a Family | Reasi',
     description:
-      'What Australians spend on groceries a week: one person, couples and families. 2026 survey figures, healthy diet costs and how to work out your own number.',
+      'What Australians spend on groceries a week: one person, couples and families. 2026 survey figures, what to allow for cleaning supplies, and your own number.',
   },
   {
     path: '/flybuys-points-value',
@@ -37,6 +37,12 @@ export const ROUTES = [
     title: 'Free Printable Grocery List, Sorted by Aisle | Reasi',
     description:
       'Tick what you need and print just those items, or print the blank list for the fridge. Sorted by supermarket section to fit one A4 page. Free, no sign-up.',
+  },
+  {
+    path: '/printable-meal-planner',
+    title: 'Free Printable Weekly Meal Planner, One A4 Page | Reasi',
+    description:
+      'Type in your week or print it blank. Choose dinners only or three meals a day, with space for a shopping list. Fits one A4 page. Free, no sign-up.',
   },
   {
     path: '/unit-price-calculator',

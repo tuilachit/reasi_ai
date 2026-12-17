@@ -18,7 +18,7 @@ export const GUIDES = [
     path: '/weekly-grocery-budget',
     name: 'Weekly grocery budget',
     published: '2026-12-14',
-    updated: '2026-12-14',
+    updated: '2026-12-17',
   },
   {
     path: '/flybuys-points-value',
@@ -31,6 +31,12 @@ export const GUIDES = [
     name: 'Printable grocery list',
     published: '2026-12-15',
     updated: '2026-12-15',
+  },
+  {
+    path: '/printable-meal-planner',
+    name: 'Printable meal planner',
+    published: '2026-12-17',
+    updated: '2026-12-17',
   },
   {
     path: '/unit-price-calculator',
