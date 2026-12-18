@@ -2,6 +2,7 @@ import './LegalPage.css'
 import './ColesMealPlanner.css'
 import SignupForm from './SignupForm.jsx'
 import { findGuide, formatDate, GUIDES } from './lib/guides.js'
+import { FOUNDER } from './lib/team.js'
 
 // The header, waitlist ending and footer shared by every guide page.
 export default function GuidePage({ path, title, endTitle, children }) {
@@ -40,7 +41,10 @@ export default function GuidePage({ path, title, endTitle, children }) {
             waitlist here.
           </p>
           <SignupForm />
-          <p className="planner-fine">Written by the Reasi team. Last updated {lastUpdated}.</p>
+          <p className="planner-fine">
+            Written by <a href={FOUNDER.page}>{FOUNDER.name}</a>, {FOUNDER.role} of Reasi.
+            Last updated {lastUpdated}.
+          </p>
         </section>
       </main>
 
@@ -48,6 +52,7 @@ export default function GuidePage({ path, title, endTitle, children }) {
         <span>Reasi AI, Australia</span>
         <nav aria-label="Footer">
           <a href="/">Home</a>
+          <a href="/about">About</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="/support">Support</a>

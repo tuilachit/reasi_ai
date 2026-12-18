@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { formatDate, GUIDES } from '../src/lib/guides.js'
 import { normalisePath, NOT_FOUND, ROUTES } from '../src/lib/routes.js'
+import { FOUNDER } from '../src/lib/team.js'
 
 test('every page has its own title and a description that fits a search result', () => {
   const pages = [...ROUTES, NOT_FOUND]
@@ -41,4 +42,11 @@ test('every guide has real dates, and was not changed before it was published', 
 test('formatDate writes dates the Australian way', () => {
   assert.equal(formatDate('2026-12-14'), '14 December 2026')
   assert.equal(formatDate('2027-01-04'), '4 January 2027')
+})
+
+test('the About page that guide bylines and author details point to is published', () => {
+  const paths = ROUTES.map((r) => r.path)
+  assert.ok(paths.includes(FOUNDER.page), FOUNDER.page)
+  assert.ok(FOUNDER.name && FOUNDER.jobTitle && FOUNDER.role)
+  for (const link of FOUNDER.links) assert.match(link, /^https:\/\//)
 })

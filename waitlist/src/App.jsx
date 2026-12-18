@@ -4,6 +4,7 @@ import ColesMealPlanner from './ColesMealPlanner.jsx'
 import FlybuysPoints from './FlybuysPoints.jsx'
 import GroceryBudget from './GroceryBudget.jsx'
 import MealPlannerList from './MealPlannerList.jsx'
+import AboutPage from './AboutPage.jsx'
 import LegalPage from './LegalPage.jsx'
 import NotFound from './NotFound.jsx'
 import PrintableGroceryList from './PrintableGroceryList.jsx'
@@ -518,6 +519,7 @@ function MarketingApp() {
               {name}
             </a>
           ))}
+          <a href="/about">About</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="/support">Support</a>
@@ -556,6 +558,10 @@ export default function App({ path: pathname }) {
 
   if (path === '/unit-price-calculator') {
     return <UnitPriceCalculator />
+  }
+
+  if (path === '/about') {
+    return <AboutPage />
   }
 
   if (path === '/privacy') {
