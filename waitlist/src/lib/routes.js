@@ -51,6 +51,12 @@ export const ROUTES = [
       'Compare two or three packs per 100 g, kg, litre or item. Plus how unit pricing works in Australian supermarkets and when the shelf ticket won’t help.',
   },
   {
+    path: '/about',
+    title: 'About Reasi: Budget Meal Planner Made in Sydney',
+    description:
+      'Who makes Reasi, what the app does, and how its free grocery and meal planning guides are written and checked.',
+  },
+  {
     path: '/privacy',
     title: 'Privacy Policy | Reasi',
     description:
@@ -59,13 +65,13 @@ export const ROUTES = [
   {
     path: '/terms',
     title: 'Terms of Service | Reasi',
-    description: 'The practical rules for using Reasi, its AI shopping tools, and Reasi Pro.',
+    description: 'The practical rules for using Reasi and its AI meal planning and shopping tools.',
   },
   {
     path: '/support',
     title: 'Reasi Support | Reasi',
     description:
-      'Help with your account, meal plans, shopping lists, store routes, and photo tools.',
+      'Help with your Reasi account, meal plans, shopping lists, aisle order, and photo tools.',
   },
 ]
 

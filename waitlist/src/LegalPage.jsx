@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import './LegalPage.css'
 
 const EFFECTIVE_DATE = '31 August 2026'
+const TERMS_UPDATED = '18 December 2026'
 const PRIVACY_UPDATED = '15 December 2026'
 const CONTACT_EMAIL = 'support@reasiai.com'
 
@@ -36,6 +37,7 @@ function LegalLayout({ title, summary, children, showDate = true, date = EFFECTI
         <span>Reasi AI, Australia</span>
         <nav aria-label="Footer">
           <a href="/coles-meal-planner">Coles meal planner</a>
+          <a href="/about">About</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="/support">Support</a>
@@ -173,7 +175,8 @@ function TermsOfService() {
   return (
     <LegalLayout
       title="Terms of Service"
-      summary="The practical rules for using Reasi, its AI shopping tools, and Reasi Pro."
+      date={TERMS_UPDATED}
+      summary="The practical rules for using Reasi and its AI meal planning and shopping tools."
     >
       <section>
         <h2>1. Agreement</h2>
@@ -217,22 +220,17 @@ function TermsOfService() {
       </section>
 
       <section>
-        <h2>5. Free preview and Reasi Pro</h2>
+        <h2>5. Price and any future paid features</h2>
         <p>
-          An eligible account may receive one complete free-preview plan. Its existing recipes, list, manual
-          edits, check-off, store regrouping, assistant, scans, imports, and comparisons remain usable as shown
-          in the app. Generating additional plans and some smart tools may require Reasi Pro.
+          The first version of Reasi is free to use and has no in-app purchases. If we later offer paid
+          features, such as a subscription, they will be optional, and we will update these terms before
+          they are offered.
         </p>
         <p>
-          Reasi Pro may be offered as monthly and annual auto-renewing subscriptions. Current localized price,
-          billing period, trial eligibility, and renewal terms appear on the Apple purchase sheet before you buy.
-          If an introductory trial is offered, it converts to the displayed paid subscription unless cancelled
-          before the trial ends. Apple charges your Apple ID and handles billing, renewal, cancellation, refunds,
-          and payment methods under its terms.
-        </p>
-        <p>
-          Manage or cancel Reasi Pro in your Apple ID subscription settings. Deleting your Reasi account or the
-          app does not cancel the subscription. Restore Purchases can reconnect an eligible App Store purchase.
+          Any paid feature in the iOS app will be sold through the App Store. Its price, billing period,
+          any trial, and renewal terms will appear on the Apple purchase sheet before you buy, and Apple will
+          handle billing, renewal, cancellation, refunds, and payment methods under its terms. Deleting your
+          Reasi account or the app does not cancel an App Store subscription.
         </p>
       </section>
 
@@ -241,7 +239,7 @@ function TermsOfService() {
         <p>You must not:</p>
         <ul>
           <li>use Reasi unlawfully, deceptively, or to harm another person;</li>
-          <li>attempt to bypass account, free-preview, subscription, rate, or security controls;</li>
+          <li>attempt to bypass account, usage, payment, rate, or security controls;</li>
           <li>probe, scrape, reverse engineer, disrupt, or overload the service except where law expressly allows;</li>
           <li>upload content you do not have the right to use, or content that is malicious or infringes another person's rights;</li>
           <li>use automated output as a substitute for checking safety-critical food, allergy, health, or pricing information.</li>
@@ -310,7 +308,7 @@ function SupportPage() {
   return (
     <LegalLayout
       title="Reasi Support"
-      summary="Help with your account, meal plans, shopping lists, store routes, and photo tools."
+      summary="Help with your Reasi account, meal plans, shopping lists, aisle order, and photo tools."
       showDate={false}
     >
       <section>

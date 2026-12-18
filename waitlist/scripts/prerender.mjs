@@ -6,6 +6,7 @@ import path from 'node:path'
 import { build } from 'vite'
 import { NOT_FOUND, ROUTES, SITE_URL } from '../src/lib/routes.js'
 import { findGuide } from '../src/lib/guides.js'
+import { FOUNDER } from '../src/lib/team.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
@@ -24,12 +25,25 @@ const organization = {
   email: 'support@reasiai.com',
   areaServed: 'AU',
   sameAs: ['https://www.instagram.com/reasi_ai/', 'https://github.com/tuilachit/reasi_ai'],
+  founder: { '@id': `${SITE_URL}${FOUNDER.page}#founder` },
+}
+
+// The person who writes the guides, so Google can tie every article to a named author.
+const founder = {
+  '@type': 'Person',
+  '@id': `${SITE_URL}${FOUNDER.page}#founder`,
+  name: FOUNDER.name,
+  jobTitle: FOUNDER.jobTitle,
+  url: `${SITE_URL}${FOUNDER.page}`,
+  worksFor: { '@id': `${SITE_URL}/#organization` },
+  ...(FOUNDER.links.length > 0 && { sameAs: FOUNDER.links }),
 }
 
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
     organization,
+    founder,
     {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
@@ -55,6 +69,7 @@ function guideData(route) {
     '@context': 'https://schema.org',
     '@graph': [
       organization,
+      founder,
       {
         '@type': 'Article',
         '@id': `${url}#article`,
@@ -66,7 +81,7 @@ function guideData(route) {
         inLanguage: 'en-AU',
         datePublished: guide.published,
         dateModified: guide.updated,
-        author: org,
+        author: { '@id': founder['@id'] },
         publisher: org,
       },
       {
@@ -74,6 +89,36 @@ function guideData(route) {
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Reasi', item: `${SITE_URL}/` },
           { '@type': 'ListItem', position: 2, name: guide.name, item: url },
+        ],
+      },
+    ],
+  }
+}
+
+// Tells Google the About page describes Reasi and the person behind it.
+function aboutData(route) {
+  const url = SITE_URL + route.path
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organization,
+      founder,
+      {
+        '@type': 'AboutPage',
+        '@id': `${url}#page`,
+        url,
+        name: route.title,
+        description: route.description,
+        inLanguage: 'en-AU',
+        about: { '@id': `${SITE_URL}/#organization` },
+        mainEntity: { '@id': `${SITE_URL}/#organization` },
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Reasi', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'About', item: url },
         ],
       },
     ],
@@ -99,7 +144,12 @@ function head(route) {
     '<meta property="og:image:height" content="630" />',
     '<meta name="twitter:card" content="summary_large_image" />',
   )
-  const data = route.path === '/' ? structuredData : guideData(route)
+  const data =
+    route.path === '/'
+      ? structuredData
+      : route.path === FOUNDER.page
+        ? aboutData(route)
+        : guideData(route)
   if (data) tags.push(`<script type="application/ld+json">${jsonForHtml(data)}</script>`)
   return tags.join('\n    ')
 }
