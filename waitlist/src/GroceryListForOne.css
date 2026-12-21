@@ -1,0 +1,13 @@
+/* The week table holds words, not amounts, so it reads left to right. */
+.grocery-table.week-table th,
+.grocery-table.week-table td {
+  text-align: left;
+}
+
+.grocery-table.week-table tbody th {
+  white-space: nowrap;
+}
+
+.grocery-table.week-table td:last-child {
+  color: #a9a9a4;
+}

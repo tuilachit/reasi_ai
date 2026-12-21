@@ -84,3 +84,19 @@ test('the copied text holds the dinners, the list and the basics', () => {
 test('the starting picks are real dinners', () => {
   for (const id of STARTING_PICKS) assert.ok(DINNERS.some((dinner) => dinner.id === id), id)
 })
+
+test('the week for one person uses whole packs where it says it does', async () => {
+  const { FOR_ONE_DINNERS, FOR_ONE_WEEK, SERVES, forOneListText } = await import('../src/lib/forOne.js')
+  const list = amounts(FOR_ONE_DINNERS, SERVES)
+  assert.equal(list['Beef mince'], '500 g')
+  assert.equal(list['Coconut milk, 400 ml'], '1 can')
+  assert.equal(list['Chopped tomatoes, 400 g'], '2 cans')
+  assert.equal(list['Brown onions'], '2')
+  // Every dinner is cooked once, and every leftover comes the day after it was cooked.
+  const cooked = FOR_ONE_WEEK.filter((d) => d.cook).map((d) => d.cook)
+  assert.deepEqual([...cooked].sort(), [...FOR_ONE_DINNERS].sort())
+  FOR_ONE_WEEK.forEach((d, i) => {
+    if (d.eat) assert.equal(FOR_ONE_WEEK[i - 1].cook, d.eat)
+  })
+  assert.match(forOneListText(), /^Shopping list for one person/)
+})

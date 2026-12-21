@@ -125,6 +125,82 @@ export default function UnitPriceCalculator() {
         </p>
       </section>
 
+      <section id="examples" className="planner-questions">
+        <h2>Which is better value? Four worked examples</h2>
+        <p>
+          The prices here are made up to show the sums. Put your own into the calculator above and
+          it does the same thing.
+        </p>
+        <h3>500 g of pasta for $1.20 or 1 kg for $2.10?</h3>
+        <p>
+          The 500 g bag is 24c per 100 g ($2.40 per kg). The 1 kg bag is 21c per 100 g ($2.10 per
+          kg), so it&apos;s 12% less for the same amount. Two small bags would cost $2.40 for the
+          same kilo.
+        </p>
+        <h3>One $4 drink, or a multipack?</h3>
+        <p>
+          Say one 600 mL bottle is $4 and six 375 mL cans are $12. Add up the multipack first: six
+          times 375 mL is 2,250 mL. The bottle works out at $6.67 a litre and the cans at $5.33, or
+          20% less. You still pay $12 at the till, and it only saves money if you drink all six.
+        </p>
+        <p>
+          If both are the same size, compare them each. A single item at $4 against four for $15
+          is $4.00 against $3.75 each. Choose <strong>each</strong> as the unit in the calculator.
+        </p>
+        <h3>A special on the small pack, or the big pack at full price?</h3>
+        <p>
+          A 1 kg bag of rice on special for $2.50 is $2.50 per kg. A 5 kg bag at its regular $10 is
+          $2.00 per kg, 20% less, even with no special. A special lowers the price of that pack. It
+          doesn&apos;t always make it the cheapest way to buy.
+        </p>
+      </section>
+
+      <section id="compare">
+        <h2>How to compare regular, sale and unit prices</h2>
+        <ol className="planner-tips">
+          <li>
+            <strong>Use the price you&apos;ll pay today.</strong> If an item is on special, work
+            out its unit price from the special price, not the old one.
+          </li>
+          <li>
+            <strong>Match the units.</strong> Per kg is ten times per 100 g, and per litre is ten
+            times per 100 mL. Change one so both use the same, or let the calculator do it.
+          </li>
+          <li>
+            <strong>Count multi-buys properly.</strong> For a deal like 2 for $7, divide by two
+            before you compare it with a single item, or add up the sizes.
+          </li>
+          <li>
+            <strong>Compare across stores the same way.</strong> Write down the price and the size
+            at each store, not just the price. A different pack size can hide a higher unit price.
+          </li>
+        </ol>
+      </section>
+
+      <section id="units">
+        <h2>Which unit should you compare by?</h2>
+        <ul className="planner-tips">
+          <li>
+            <strong>By weight</strong> (per 100 g or per kg) for food sold by weight, like pasta,
+            rice, cheese, meat and cereal.
+          </li>
+          <li>
+            <strong>By volume</strong> (per 100 mL or per litre) for drinks, milk, oil, sauces and
+            cleaning liquids.
+          </li>
+          <li>
+            <strong>By the item</strong> when you use them one at a time, like eggs, toilet rolls,
+            nappies and dishwasher tablets.
+          </li>
+          <li>
+            <strong>Individually packaged food and drinks</strong>, like six 25 g snack bags or a
+            box of juice poppers, can go either way. Compare by weight or volume if you want the most
+            food for the money. Compare by the item if you need one for each lunchbox, so what
+            matters is the cost of each serve.
+          </li>
+        </ul>
+      </section>
+
       <section>
         <h2>What a unit price is</h2>
         <p>
@@ -198,6 +274,12 @@ export default function UnitPriceCalculator() {
         <p>
           Only if you&apos;ll use it all. A 2 kg bag that&apos;s cheaper per kg costs you more if
           half of it goes in the bin. Buy the size you&apos;ll finish before it goes off.
+        </p>
+        <h3>What size should I buy to get the best price per unit?</h3>
+        <p>
+          The biggest pack you&apos;ll finish before its use-by or best-before date, as long as its
+          unit price really is lower. Things that keep, like rice, pasta, tins, toilet paper and
+          laundry liquid, are the safest to buy big. Fresh food usually isn&apos;t.
         </p>
         <h3>Why does it show per 100 g and per kg?</h3>
         <p>

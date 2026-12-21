@@ -11,12 +11,23 @@ const ABS_SPENDING =
 const ABS_PRICES =
   'https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026'
 
+// Weekly dollars: Compare the Market (August 2026), then Finder (March 2026).
 const surveys = [
-  ['One person', '$121', '$152'],
-  ['Couple, no children', '$174', '$200'],
-  ['Single parent with children', '$216', '$229'],
-  ['Couple with children', '$257', '$274'],
+  ['One person', 121, 152],
+  ['Couple, no children', 174, 200],
+  ['Single parent with children', 216, 229],
+  ['Couple with children', 257, 274],
 ]
+
+const dollars = (n) => `$${n.toLocaleString('en-AU')}`
+// A year has 52 weeks, so a month is 52 / 12 weeks, about 4.33, not 4.
+const perMonth = (weekly) => Math.round((weekly * 52) / 12)
+const weeklyRows = surveys.map(([name, ...weekly]) => [name, ...weekly.map(dollars)])
+const monthlyRows = surveys.map(([name, low, high]) => [
+  name,
+  `${dollars(Math.min(low, high))} to ${dollars(Math.max(low, high))}`,
+  `${dollars(perMonth(Math.min(low, high)))} to ${dollars(perMonth(Math.max(low, high)))}`,
+])
 
 const healthyDiet = [
   ['One man aged 31 to 50', '$208', '$104'],
@@ -78,7 +89,8 @@ export default function GroceryBudget() {
     >
       <p className="legal-summary">
         In two 2026 surveys, Australians living alone said they spend about $121 to $152 a week on
-        groceries. Couples said $174 to $200, and couples with children $257 to $274.{' '}
+        groceries, or about $524 to $659 a month. Couples said $174 to $200 a week, and couples with
+        children $257 to $274.{' '}
         <a href="#cleaning">Cleaning supplies</a> are a small part: we&apos;d allow about $6 a week on
         top of a $120 food budget.
       </p>
@@ -93,7 +105,7 @@ export default function GroceryBudget() {
         <Table
           caption="What households say they spend a week, rounded to the dollar"
           head={['Household', 'Compare the Market, August', 'Finder, March']}
-          rows={surveys}
+          rows={weeklyRows}
         />
         <p>
           Sources: <a href={COMPARE}>Compare the Market</a> and <a href={FINDER}>Finder</a>.
@@ -112,6 +124,24 @@ export default function GroceryBudget() {
           <strong>Living alone costs more per person.</strong> In these surveys a couple spends about
           32% to 44% more than one person, not double. Half a couple&apos;s budget is well short of
           what single people say they spend.
+        </p>
+      </section>
+
+      <section id="monthly">
+        <h2>Average grocery bill per month</h2>
+        <p>
+          To turn a weekly amount into a monthly one, multiply by 52 and divide by 12. Months
+          aren&apos;t exactly four weeks, so multiplying by four leaves out about $40 to $50 a month
+          for one person.
+        </p>
+        <Table
+          caption="The same 2026 survey figures, as a weekly and a monthly range"
+          head={['Household', 'Per week', 'Per month']}
+          rows={monthlyRows}
+        />
+        <p className="planner-fine">
+          Our sums from the two surveys above, rounded to the dollar. Neither survey asked people
+          for a monthly figure.
         </p>
       </section>
 
@@ -201,7 +231,7 @@ export default function GroceryBudget() {
         </p>
       </section>
 
-      <section>
+      <section id="own">
         <h2>Work out your own number</h2>
         <p>Your last month of shopping will tell you more than a national average.</p>
         <ol className="planner-tips">
@@ -226,11 +256,13 @@ export default function GroceryBudget() {
           Once you have a weekly number, our{' '}
           <a href="/coles-meal-planner#budget">dinner budget calculator</a> shows how much that leaves
           for each dinner. There&apos;s also an{' '}
-          <a href="/coles-meal-planner#week">example week of dinners for two</a>.
+          <a href="/coles-meal-planner#week">example week of dinners for two</a>, and a{' '}
+          <a href="/grocery-list-for-one-person">grocery list for one person</a> that uses every
+          pack.
         </p>
       </section>
 
-      <section>
+      <section id="help">
         <h2>If that&apos;s more than you can afford</h2>
         <p>You can ask for help with food. These are good places to start:</p>
         <ul className="planner-tips">
@@ -254,16 +286,37 @@ export default function GroceryBudget() {
 
       <section className="planner-questions">
         <h2>Common questions</h2>
+        <h3>Is $50 a week enough for groceries for one person?</h3>
+        <p>
+          It would be very hard. $50 is less than half of what single people said they spend in
+          both 2026 surveys, and less than half of the $104 a week the Illawarra study found for one
+          man&apos;s healthy diet in 2024. If $50 is all you have, the{' '}
+          <a href="#help">services below</a> can help with food.
+        </p>
         <h3>Is $100 a week enough for one person?</h3>
         <p>
           It can be tight. It&apos;s below both 2026 survey averages, and just under the $104 a week
           the Illawarra study found for one man&apos;s healthy diet in 2024. Your needs, your
           local shops and how much you cook all change the answer.
         </p>
-        <h3>Is $200 a week normal for two people?</h3>
+        <h3>Is $100 a week on groceries too much?</h3>
         <p>
-          It matches Finder&apos;s March 2026 average for couples, and is above Compare the
-          Market&apos;s $174.
+          Not for most households. It&apos;s less than the 2026 survey averages for one person
+          ($121 and $152) and well under those for couples ($174 and $200). It&apos;s only high
+          next to your own past spending, so <a href="#own">work out your own number</a>.
+        </p>
+        <h3>How much do two people spend on groceries a week in Australia?</h3>
+        <p>
+          Couples with no children said $174 a week to Compare the Market in August 2026 and $200
+          to Finder in March 2026. That&apos;s about $754 to $867 a month. So $200 a week is
+          normal for two.
+        </p>
+        <h3>How much does a family of four spend on groceries a week?</h3>
+        <p>
+          The surveys don&apos;t give a family of four. Couples with children, of any number and
+          age, said $257 to $274 a week. The Illawarra study priced a healthy diet for two adults, a
+          boy of 14 and a girl of 8 at $388 a week in 2024, because it counts everything the
+          guidelines say a growing family should eat.
         </p>
         <h3>Is this financial advice?</h3>
         <p>
