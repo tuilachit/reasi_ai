@@ -1,4 +1,5 @@
 import GuidePage from './GuidePage.jsx'
+import './GroceryBudget.css'
 import PointsCalculator from './PointsCalculator.jsx'
 import { COLES_STEPS, flybuysValue, formatDollars, formatNumber } from './lib/points.js'
 
@@ -21,6 +22,9 @@ function explain({ points }) {
       : `You need ${formatNumber(toFirst)} more before you can use points at a Coles checkout. ${earn}`,
   }
 }
+
+// Balances people often ask about, for the points-to-dollars table.
+const TABLE_POINTS = [2000, 5000, 8000, 10000, 20000, 50000, 100000]
 
 const stepGroups = [
   { title: 'Up to $30 off', steps: COLES_STEPS.slice(0, 3) },
@@ -55,6 +59,42 @@ export default function FlybuysPoints() {
         <p className="planner-fine">
           The shopping figure leaves out bonus offers. What you can take off also depends on how
           much you&apos;re spending that day.
+        </p>
+      </section>
+
+      <section id="table">
+        <h2>Flybuys points to dollars</h2>
+        <p>
+          Every 2,000 points is worth $10, so divide your points by 200 to get dollars. What you can
+          take off one Coles shop is less when your balance sits between two steps.
+        </p>
+        <table className="grocery-table">
+          <caption>What a Flybuys balance is worth at Coles</caption>
+          <thead>
+            <tr>
+              <th scope="col">Points</th>
+              <th scope="col">Worth</th>
+              <th scope="col">Most off one Coles shop</th>
+              <th scope="col">Shopping to earn them</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TABLE_POINTS.map((points) => {
+              const { value, oneShop, spend } = flybuysValue(points)
+              return (
+                <tr key={points}>
+                  <th scope="row">{formatNumber(points)}</th>
+                  <td>{formatDollars(value)}</td>
+                  <td>{formatDollars(oneShop)}</td>
+                  <td>{formatDollars(spend)}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+        <p className="planner-fine">
+          Shopping is at 1 point per $1 with no bonus offers. You can only redeem once a day, so a
+          big balance takes several shops to use.
         </p>
       </section>
 
@@ -155,6 +195,13 @@ export default function FlybuysPoints() {
           shop with your card scanned is enough to keep them going. Check the Flybuys terms if your
           account has been quiet.
         </p>
+        <h3>How much are 5,000 Flybuys points worth?</h3>
+        <p>
+          $25 in value. At a Coles checkout the nearest step is 4,000 points for $20 off, so you keep
+          the other 1,000 points for later.
+        </p>
+        <h3>How much are 10,000 Flybuys points worth?</h3>
+        <p>$50, and 10,000 is one of the Coles steps, so you can take the whole $50 off one shop.</p>
         <h3>Can I swap them for cash?</h3>
         <p>
           No. Coles says Flybuys points have no cash value, so the dollar figures here only mean

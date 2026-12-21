@@ -29,3 +29,8 @@ test('dollars show cents only when there are some', () => {
   assert.equal(formatDollars(7.5), '$7.50')
   assert.equal(formatDollars(1234), '$1,234')
 })
+
+test('the written Flybuys answers match the maths', () => {
+  assert.deepEqual([flybuysValue(5000).value, flybuysValue(5000).oneShop], [25, 20])
+  assert.deepEqual([flybuysValue(10000).value, flybuysValue(10000).oneShop], [50, 50])
+})

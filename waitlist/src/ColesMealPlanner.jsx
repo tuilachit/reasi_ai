@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import GuidePage from './GuidePage.jsx'
+import './GroceryBudget.css'
 import { dinnerBudget, PANTRY_BASICS, shoppingList, WEEK } from './lib/colesWeek.js'
 
 const steps = [
@@ -21,6 +22,18 @@ const steps = [
     image: 'spend',
     alt: 'Reasi spend screen showing a month of shops by category',
   },
+]
+
+const COLES_APP = 'https://apps.apple.com/au/app/coles/id529118855'
+
+// What each app does. The Coles column only says what its App Store listing says.
+const compareRows = [
+  ['Starts from', 'Products, catalogue specials and recipes', 'Your weekly budget'],
+  ['Weekly dinner plan', 'Not mentioned in its App Store listing', 'Plans the week’s dinners to fit the budget'],
+  ['Shopping list', 'Shopping lists you make yourself', 'One list made from the dinners, matched to Coles products'],
+  ['Ordering', 'Delivery and Click&Collect', 'No, you take the list to the store'],
+  ['Prices', 'Coles’ own prices', 'Estimates, with the date they were last checked'],
+  ['Available', 'Out now', 'Not out yet. iPhone, four Sydney stores first'],
 ]
 
 const budgetFields = [
@@ -116,6 +129,38 @@ export default function ColesMealPlanner() {
         <p className="planner-fine">The screens show sample data.</p>
       </section>
 
+      <section id="coles-app">
+        <h2>Coles app or Reasi: what each one does</h2>
+        <p>
+          The Coles app is for shopping at Coles. Reasi is for deciding what to cook on your
+          budget, then making the list.
+        </p>
+        <table className="grocery-table words-table">
+          <caption>The Coles app and Reasi compared</caption>
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col">Coles app</th>
+              <th scope="col">Reasi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {compareRows.map(([feature, coles, reasi]) => (
+              <tr key={feature}>
+                <th scope="row">{feature}</th>
+                <td>{coles}</td>
+                <td>{reasi}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="planner-fine">
+          The Coles column comes from the{' '}
+          <a href={COLES_APP}>Coles app&apos;s App Store listing</a>, checked 21 December 2026.
+          Reasi is independent and not affiliated with Coles.
+        </p>
+      </section>
+
       <section id="budget">
         <h2>How much can you spend on each dinner?</h2>
         <p>
@@ -199,7 +244,13 @@ export default function ColesMealPlanner() {
 
       <section className="planner-questions">
         <h2>Common questions</h2>
-        <h3>Does Coles have its own meal planner?</h3>
+        <h3>Does the Coles app have a meal planner?</h3>
+        <p>
+          Its <a href={COLES_APP}>App Store listing</a> doesn&apos;t mention one. It describes
+          shopping lists, catalogue specials, Flybuys offers and thousands of recipes. See{' '}
+          <a href="#coles-app">what each app does</a>.
+        </p>
+        <h3>Does Coles have its own meal plans?</h3>
         <p>
           Coles publishes free dinner plans with recipes, such as its{' '}
           <a href="https://www.coles.com.au/recipes-inspiration/tips/easy-5-day-meal-planner">
