@@ -85,3 +85,16 @@ test('money rounds half a cent up, like a shelf ticket', () => {
   assert.equal(money(0.224), '$0.22')
   assert.equal(money(0.004), 'less than 1c')
 })
+
+// The worked examples on the unit price page quote these results. If the maths changes, fix the page.
+test('the worked examples on the page match the calculator', () => {
+  const check = (items, best, percent) => {
+    const result = compareItems(items)
+    assert.deepEqual(result.cheapest, [best])
+    assert.match(result.message, new RegExp(`${percent}% less`))
+  }
+  check([{ price: '1.20', size: '500', unit: 'g' }, { price: '2.10', size: '1', unit: 'kg' }], 'B', 12)
+  check([{ price: '4', size: '600', unit: 'mL' }, { price: '12', size: '2250', unit: 'mL' }], 'B', 20)
+  check([{ price: '2.50', size: '1', unit: 'kg' }, { price: '10', size: '5', unit: 'kg' }], 'B', 20)
+  check([{ price: '4', size: '1', unit: 'each' }, { price: '15', size: '4', unit: 'each' }], 'B', 6)
+})

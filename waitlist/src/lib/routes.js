@@ -22,9 +22,9 @@ export const ROUTES = [
   },
   {
     path: '/weekly-grocery-budget',
-    title: 'Weekly Grocery Budget for 1, 2 or a Family | Reasi',
+    title: 'Average Grocery Bill for 1, 2 or a Family in 2026 | Reasi',
     description:
-      'What Australians spend on groceries a week: one person, couples and families. 2026 survey figures, what to allow for cleaning supplies, and your own number.',
+      'Australians living alone say they spend $121 to $152 a week on groceries ($524 to $659 a month), couples $174 to $200. Survey figures and a healthy diet cost.',
   },
   {
     path: '/flybuys-points-value',
@@ -34,7 +34,7 @@ export const ROUTES = [
   },
   {
     path: '/printable-grocery-list',
-    title: 'Free Printable Grocery List, Sorted by Aisle | Reasi',
+    title: 'Free Printable Grocery List, Print or Save as PDF | Reasi',
     description:
       'Tick what you need and print just those items, or print the blank list for the fridge. Sorted by supermarket section to fit one A4 page. Free, no sign-up.',
   },
@@ -45,10 +45,16 @@ export const ROUTES = [
       'Type in your week or print it blank. Choose dinners only or three meals a day, with space for a shopping list. Fits one A4 page. Free, no sign-up.',
   },
   {
-    path: '/unit-price-calculator',
-    title: 'Unit Price Calculator: Which Pack Is Better Value? | Reasi',
+    path: '/grocery-list-for-one-person',
+    title: 'Grocery List for One Person for a Week, 8 Meals | Reasi',
     description:
-      'Compare two or three packs per 100 g, kg, litre or item. Plus how unit pricing works in Australian supermarkets and when the shelf ticket won’t help.',
+      'Cook four dinners, eat eight meals and use up every pack. A week of shopping for one person, with the full list to copy and what to freeze on which day.',
+  },
+  {
+    path: '/unit-price-calculator',
+    title: 'Unit Price Calculator: Cost per kg, 100 g or Litre | Reasi',
+    description:
+      'Which pack is better value? Compare prices per 100 g, kg, litre or item, with worked examples: big vs small, multipacks and specials. Free, no sign-up.',
   },
   {
     path: '/privacy',
