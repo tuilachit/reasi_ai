@@ -34,6 +34,7 @@ const ITEMS = {
   coconutMilk: ['Pantry', 'Coconut milk, 400 ml', CAN],
   blackBeans: ['Pantry', 'Black beans, 400 g', CAN],
   whiteBeans: ['Pantry', 'Cannellini beans, 400 g', CAN],
+  kidneyBeans: ['Pantry', 'Red kidney beans, 400 g', CAN],
   tuna: ['Pantry', 'Tuna, 185 g', CAN],
   tacoShells: ['Pantry', 'Taco shells'],
 }
@@ -167,6 +168,78 @@ export const DINNERS = [
     basics: ['oil', 'paprika'],
     method:
       'Fry the onion, garlic and paprika, then simmer with the tomatoes and drained beans for 10 minutes. Crack in the eggs, cover until they are set and serve with toast.',
+  },
+  {
+    id: 'stirfry',
+    name: 'Chicken and vegetable stir-fry',
+    main: 'Chicken, frozen vegetables, rice',
+    uses: { chicken: 150, stirFryVeg: 150, rice: 75, garlic: 1 },
+    basics: ['oil', 'soy sauce', 'honey'],
+    method:
+      'Cook the rice. Stir-fry the sliced chicken and garlic in a hot pan until cooked through, add the frozen vegetables and cook until hot, then toss with soy sauce and a little honey.',
+  },
+  {
+    id: 'chilli',
+    name: 'Chilli con carne with rice',
+    main: 'Beef mince, kidney beans, tomatoes',
+    uses: {
+      mince: 125,
+      kidneyBeans: 0.5,
+      tomatoes: 0.5,
+      onions: 0.25,
+      capsicum: 0.25,
+      rice: 75,
+      garlic: 1,
+    },
+    basics: ['oil', 'ground cumin', 'paprika', 'chilli powder'],
+    method:
+      'Fry the onion, capsicum and garlic, then brown the mince until no pink is left. Add the spices, tomatoes and drained beans, simmer for 20 minutes and serve with rice.',
+  },
+  {
+    id: 'friedrice',
+    name: 'Egg fried rice with peas and corn',
+    main: 'Rice, eggs, frozen peas and corn',
+    vegetarian: true,
+    uses: { rice: 75, eggs: 1.5, peas: 50, corn: 50, onions: 0.25, garlic: 1 },
+    basics: ['oil', 'soy sauce'],
+    method:
+      'Cook the rice and spread it out to cool, or use cold rice from the fridge. Fry the onion and garlic, add the peas, corn and rice until hot, then push it aside, scramble the eggs and stir through with soy sauce.',
+  },
+  {
+    id: 'traybake',
+    name: 'Chicken and vegetable tray bake',
+    main: 'Chicken, potatoes, pumpkin',
+    uses: { chicken: 150, potatoes: 200, pumpkin: 150, carrots: 0.5, onions: 0.25 },
+    basics: ['oil', 'dried oregano'],
+    method:
+      'Cut the potato, pumpkin, carrot and onion into chunks and toss with oil and oregano. Roast at 200°C for 20 minutes, add the chicken and roast for about 25 minutes more, until it is cooked through.',
+  },
+  {
+    id: 'cottagepie',
+    name: 'Cottage pie',
+    main: 'Beef mince, potatoes, peas',
+    uses: { mince: 125, potatoes: 250, carrots: 0.5, peas: 50, onions: 0.25, milk: 25 },
+    basics: ['oil', 'butter', 'gravy powder'],
+    method:
+      'Brown the mince with the onion and carrot until no pink is left, stir in the peas and some gravy, and spoon it into a baking dish. Top with potato mashed with the milk and a little butter, and bake at 200°C until golden.',
+  },
+  {
+    id: 'minestrone',
+    name: 'Minestrone soup',
+    main: 'Beans, pasta, vegetables',
+    vegetarian: true,
+    uses: {
+      tomatoes: 0.5,
+      whiteBeans: 0.5,
+      pasta: 40,
+      carrots: 0.5,
+      zucchini: 0.25,
+      onions: 0.25,
+      garlic: 1,
+    },
+    basics: ['oil', 'vegetable stock'],
+    method:
+      'Fry the onion, carrot and garlic, add the tomatoes, chopped zucchini and enough stock to cover, and simmer for 15 minutes. Add the pasta and drained beans and cook until the pasta is soft.',
   },
 ]
 

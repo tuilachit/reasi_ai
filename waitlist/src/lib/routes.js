@@ -16,9 +16,9 @@ export const ROUTES = [
   },
   {
     path: '/meal-planner-with-grocery-list',
-    title: 'Meal Planner With Grocery List, Free to Use | Reasi',
+    title: 'Free Meal Planner With Grocery List, No Sign-Up | Reasi',
     description:
-      'Pick from 12 easy dinners, set how many people are eating and get one combined shopping list to copy. Free, with no sign-up.',
+      'Pick from 18 easy dinners, set how many people are eating and get one combined shopping list to copy, sorted by aisle. Free, with no sign-up.',
   },
   {
     path: '/weekly-grocery-budget',
@@ -36,7 +36,7 @@ export const ROUTES = [
     path: '/printable-grocery-list',
     title: 'Free Printable Grocery List, Print or Save as PDF | Reasi',
     description:
-      'Tick what you need and print just those items, or print the blank list for the fridge. Sorted by supermarket section to fit one A4 page. Free, no sign-up.',
+      '85 common grocery items sorted by aisle on one A4 page. Tick what you need and print it, or print it blank. Plus what to buy once a month. Free, no sign-up.',
   },
   {
     path: '/printable-meal-planner',

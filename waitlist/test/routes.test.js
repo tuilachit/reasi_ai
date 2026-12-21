@@ -13,6 +13,14 @@ test('every page has its own title and a description that fits a search result',
   }
 })
 
+test('counts in search descriptions match the pages', async () => {
+  const { DINNERS } = await import('../src/lib/dinners.js')
+  const { ITEM_COUNT } = await import('../src/lib/groceryList.js')
+  const description = (path) => ROUTES.find((r) => r.path === path).description
+  assert.match(description('/meal-planner-with-grocery-list'), new RegExp(`\\b${DINNERS.length} easy dinners`))
+  assert.match(description('/printable-grocery-list'), new RegExp(`^${ITEM_COUNT} common grocery items`))
+})
+
 test('the pages the App Store listing links to stay published', () => {
   const paths = ROUTES.map((r) => r.path)
   for (const p of ['/privacy', '/terms', '/support']) assert.ok(paths.includes(p))
