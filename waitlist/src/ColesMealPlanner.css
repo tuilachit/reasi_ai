@@ -273,3 +273,10 @@
     columns: 1;
   }
 }
+
+/* The Coles app comparison holds words, not amounts, so it reads left to right. */
+.grocery-table.words-table th,
+.grocery-table.words-table td {
+  text-align: left;
+  vertical-align: top;
+}

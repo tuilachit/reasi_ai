@@ -10,9 +10,9 @@ export const ROUTES = [
   },
   {
     path: '/coles-meal-planner',
-    title: 'Coles Meal Planner for Your Weekly Budget | Reasi',
+    title: 'Coles Meal Planner App for Your Weekly Budget | Reasi',
     description:
-      'Plan a week of Coles dinners to a budget. Work out what you can spend per dinner, then use our free example week for two, with the full shopping list.',
+      'Does the Coles app have a meal planner? What it does, how Reasi plans Coles dinners to a budget, and a free example week for two with the shopping list.',
   },
   {
     path: '/meal-planner-with-grocery-list',
@@ -28,9 +28,9 @@ export const ROUTES = [
   },
   {
     path: '/flybuys-points-value',
-    title: 'How Much Are Flybuys Points Worth? Calculator | Reasi',
+    title: 'Flybuys Points to Dollars: Calculator and Table | Reasi',
     description:
-      '2,000 Flybuys points are worth $10 off at Coles. Enter your balance to see its value, the most you can take off one shop, and the rules on limits and expiry.',
+      '2,000 Flybuys points are worth $10 at Coles. See what 5,000, 10,000 or 20,000 points are worth, the most off one shop, and the rules on limits and expiry.',
   },
   {
     path: '/printable-grocery-list',

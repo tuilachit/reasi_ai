@@ -6,7 +6,7 @@ export const GUIDES = [
     path: '/coles-meal-planner',
     name: 'Coles meal planner',
     published: '2026-12-14',
-    updated: '2026-12-14',
+    updated: '2026-12-21',
   },
   {
     path: '/meal-planner-with-grocery-list',
@@ -24,7 +24,7 @@ export const GUIDES = [
     path: '/flybuys-points-value',
     name: 'Flybuys points value',
     published: '2026-12-14',
-    updated: '2026-12-14',
+    updated: '2026-12-21',
   },
   {
     path: '/printable-grocery-list',
