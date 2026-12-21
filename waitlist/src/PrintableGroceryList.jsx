@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { flushSync } from 'react-dom'
 import GuidePage from './GuidePage.jsx'
 import './PrintableGroceryList.css'
-import { CATEGORIES, printSheet } from './lib/groceryList.js'
+import { CATEGORIES, ITEM_COUNT, printSheet } from './lib/groceryList.js'
 
 const WASTE_SOURCE =
   'https://www.qld.gov.au/environment/waste-reduction-recycling/reduction/reduce-food-waste/facts'
@@ -130,8 +130,8 @@ export default function PrintableGroceryList() {
       endTitle="Want the list made from your dinners and your budget?"
     >
       <p className="legal-summary">
-        This free grocery list is sorted by supermarket section, from fruit and veg through to
-        household and personal care. Tick what you need and print only those items, or print the
+        This free grocery list has {ITEM_COUNT} common grocery items in {CATEGORIES.length}{' '}
+        supermarket sections, from fruit and veg through to household and personal care. Tick what you need and print only those items, or print the
         whole list with empty boxes and fill it in by hand.
       </p>
       <p className="planner-fine">
@@ -201,8 +201,51 @@ export default function PrintableGroceryList() {
         </ul>
       </section>
 
+      <section id="monthly">
+        <h2>Monthly grocery list: what to buy once a month</h2>
+        <p>
+          Some things keep for weeks, so you can buy them once a month and shop only for fresh food
+          in between. Check the best-before date on anything you stock up on.
+        </p>
+        <ul className="planner-tips">
+          <li>
+            <strong>Pantry:</strong> rice, pasta, rolled oats, flour, tinned tomatoes, tinned
+            beans and lentils, tuna, oil, stock, herbs and spices, peanut butter.
+          </li>
+          <li>
+            <strong>Freezer:</strong> frozen vegetables, frozen berries, and bread you freeze and
+            toast from frozen.
+          </li>
+          <li>
+            <strong>Household:</strong> toilet paper, paper towel, laundry liquid, dishwashing
+            liquid, dishwasher tablets, bin bags, cling wrap and baking paper.
+          </li>
+          <li>
+            <strong>Personal care:</strong> shampoo, conditioner, body wash, toothpaste and
+            deodorant.
+          </li>
+        </ul>
+        <p>
+          A big monthly shop makes those weeks cost more than the others. Our{' '}
+          <a href="/weekly-grocery-budget#cleaning">budget guide</a> suggests putting a few dollars
+          aside each week for it. Bigger packs of things that keep are often cheaper per kg or per
+          item, so check them with the <a href="/unit-price-calculator">unit price calculator</a>.
+        </p>
+        <p>
+          Everything else, like fruit, veg, meat, milk and bread, goes on the weekly list. Print the{' '}
+          <a href="#list">blank list</a> and tick off what you need each week.
+        </p>
+      </section>
+
       <section className="planner-questions">
         <h2>Common questions</h2>
+        <h3>What should be on a basic grocery list?</h3>
+        <p>
+          Start with what you&apos;ll eat this week: the ingredients for your dinners, then
+          breakfasts, lunches and snacks. Add what&apos;s run out at home, like milk, bread, eggs
+          and toilet paper. The list above covers the common items in each section, with blank
+          lines for anything else.
+        </p>
         <h3>Is it really free?</h3>
         <p>Yes. There&apos;s no sign-up and no email needed to print it.</p>
         <h3>Will it fit on one page?</h3>

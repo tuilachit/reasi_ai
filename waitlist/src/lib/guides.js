@@ -12,7 +12,7 @@ export const GUIDES = [
     path: '/meal-planner-with-grocery-list',
     name: 'Meal planner with grocery list',
     published: '2026-12-14',
-    updated: '2026-12-14',
+    updated: '2026-12-21',
   },
   {
     path: '/weekly-grocery-budget',
@@ -30,13 +30,13 @@ export const GUIDES = [
     path: '/printable-grocery-list',
     name: 'Printable grocery list',
     published: '2026-12-15',
-    updated: '2026-12-15',
+    updated: '2026-12-21',
   },
   {
     path: '/printable-meal-planner',
     name: 'Printable meal planner',
     published: '2026-12-17',
-    updated: '2026-12-17',
+    updated: '2026-12-21',
   },
   {
     path: '/grocery-list-for-one-person',

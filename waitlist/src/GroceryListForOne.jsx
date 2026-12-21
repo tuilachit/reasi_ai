@@ -3,7 +3,7 @@ import GuidePage from './GuidePage.jsx'
 import './GroceryBudget.css'
 import './GroceryListForOne.css'
 import './MealPlannerList.css'
-import { cookingAmounts, pantryBasics, pickedDinners, shoppingList } from './lib/dinners.js'
+import { cookingAmounts, DINNERS, pantryBasics, pickedDinners, shoppingList } from './lib/dinners.js'
 import { FOR_ONE_DINNERS, FOR_ONE_WEEK, forOneListText, SERVES } from './lib/forOne.js'
 
 const HEALTHDIRECT =
@@ -153,14 +153,14 @@ export default function GroceryListForOne() {
         </p>
         <h3>Can I swap a dinner?</h3>
         <p>
-          Yes. The <a href="/meal-planner-with-grocery-list">meal planner with grocery list</a> has
-          12 dinners. Set it to 2 people and tick four dinners to get the same kind of list for two
+          Yes. The <a href="/meal-planner-with-grocery-list">meal planner with grocery list</a> has{' '}
+          {DINNERS.length} dinners. Set it to 2 people and tick four dinners to get the same kind of list for two
           serves each.
         </p>
         <h3>Is it vegetarian?</h3>
         <p>
           The dhal is. For a fully vegetarian week, use the meal planner and pick the dhal, the
-          frittata, the quesadillas and the pumpkin soup.
+          frittata, the quesadillas, the egg fried rice and the minestrone.
         </p>
       </section>
     </GuidePage>

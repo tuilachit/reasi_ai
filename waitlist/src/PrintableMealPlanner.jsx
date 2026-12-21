@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import GuidePage from './GuidePage.jsx'
 import './PrintableGroceryList.css'
 import './PrintableMealPlanner.css'
+import { DINNERS } from './lib/dinners.js'
 import { cell, DAYS, fillDinners, LAYOUTS, printRows, weekFrom } from './lib/mealPlan.js'
 
 const SHOPPING_LINES = 30
@@ -223,7 +224,7 @@ export default function PrintableMealPlanner() {
         </p>
         <p>
           For the food itself, our <a href="/meal-planner-with-grocery-list">meal planner with
-          grocery list</a> has 12 easy dinners and adds up the ingredients for you. If you shop at
+          grocery list</a> has {DINNERS.length} easy dinners and adds up the ingredients for you. If you shop at
           Coles, there&apos;s an <a href="/coles-meal-planner#week">example week for two</a>.
         </p>
       </section>
@@ -239,7 +240,7 @@ export default function PrintableMealPlanner() {
         </p>
         <h3>Where do the dinner ideas come from?</h3>
         <p>
-          The button uses the same 12 simple dinners as our{' '}
+          The button uses the same {DINNERS.length} simple dinners as our{' '}
           <a href="/meal-planner-with-grocery-list">meal planner with grocery list</a>, where you can
           see the ingredients and steps. They don&apos;t account for allergies or diets, so swap any
           that don&apos;t suit you.

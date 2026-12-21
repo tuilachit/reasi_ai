@@ -183,6 +183,14 @@ export default function MealPlannerList() {
             pack really costs less per kg.
           </li>
           <li>
+            <strong>Chicken stir-fry and tray bake.</strong> Both use chicken thighs, so one bigger
+            pack covers two nights.
+          </li>
+          <li>
+            <strong>Chilli and minestrone.</strong> Each uses half a can of tomatoes per person, so
+            two cans cover both for two people.
+          </li>
+          <li>
             <strong>Quesadillas and tuna pasta bake.</strong> Both use frozen corn and grated cheese,
             which keep well if your plans change.
           </li>
@@ -190,6 +198,66 @@ export default function MealPlannerList() {
         <p className="planner-fine">
           The list adds up every dinner before it rounds. Eggs, onions and cans go up to the next
           whole one, and weights go up to the next 50 g.
+        </p>
+      </section>
+
+      <section id="budget">
+        <h2>Plan meals to a budget</h2>
+        <p>
+          This page doesn&apos;t know prices, but the way you pick dinners still changes what the
+          list costs.
+        </p>
+        <ul className="planner-tips">
+          <li>
+            <strong>Set your number first.</strong> Our{' '}
+            <a href="/coles-meal-planner#budget">dinner budget calculator</a> shows how much your
+            weekly budget leaves for each dinner. The{' '}
+            <a href="/weekly-grocery-budget">weekly grocery budget guide</a> shows what households
+            say they spend.
+          </li>
+          <li>
+            <strong>Mix in cheaper protein.</strong> The dhal, minestrone, fried rice and frittata
+            use lentils, beans and eggs instead of meat.
+          </li>
+          <li>
+            <strong>Pick dinners that share packs</strong>, like the pairs above, so less ends up in
+            the bin.
+          </li>
+          <li>
+            <strong>Check unit prices on the big items.</strong> Mince, chicken and rice often come
+            in several pack sizes. The{' '}
+            <a href="/unit-price-calculator">unit price calculator</a> shows whether it does.
+          </li>
+        </ul>
+      </section>
+
+      <section id="month">
+        <h2>Plan a month of meals and groceries</h2>
+        <p>
+          A monthly plan is four weekly plans. Here&apos;s a simple way to put one together:
+        </p>
+        <ol className="planner-tips">
+          <li>
+            <strong>Make four weekly lists.</strong> Use the planner above once for each week, with
+            different dinners, and copy each list into your notes.
+          </li>
+          <li>
+            <strong>Buy the things that keep once a month.</strong> Rice, pasta, lentils, cans and
+            frozen vegetables last. Our{' '}
+            <a href="/printable-grocery-list#monthly">monthly grocery list</a> covers the rest.
+          </li>
+          <li>
+            <strong>Buy fresh food each week.</strong> Meat, vegetables, milk and bread won&apos;t last
+            a month in the fridge.
+          </li>
+          <li>
+            <strong>Repeat the weeks you liked.</strong> After a month you have four plans you can
+            use again.
+          </li>
+        </ol>
+        <p>
+          For a page to write the week on, use the{' '}
+          <a href="/printable-meal-planner">printable meal planner</a>.
         </p>
       </section>
 
@@ -217,7 +285,7 @@ export default function MealPlannerList() {
       <section>
         <h2>How is this different from the Reasi app?</h2>
         <p>
-          This page is a calculator with 12 set dinners. It doesn&apos;t know prices or your budget,
+          This page is a calculator with {DINNERS.length} set dinners. It doesn&apos;t know prices or your budget,
           and the list works at any supermarket.
         </p>
         <p>
